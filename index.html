@@ -178,6 +178,34 @@ aside.open{transform:translate(-50%,0)}
 #cloud.open svg{transform:scale(1.08)}#cloud svg{transition:transform .2s}
 
 /* barras de supervivencia */
+
+#bagBtn{position:absolute;right:12px;top:96px;z-index:5;width:46px;height:50px;min-height:0;padding:0;border-radius:12px;background:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+#bagBtn svg{width:46px;height:50px;display:block}
+#bagBtn em{position:absolute;right:-2px;bottom:2px;min-width:18px;height:18px;border-radius:9px;background:#c98a5a;color:#1d1b19;font:600 11px/18px Outfit,sans-serif;font-style:normal;padding:0 4px}
+#dev.playing #bagBtn,#dev.dlgon #bagBtn{display:none}
+#dev.watch #bagBtn{top:62px;right:20px;width:32px;height:36px}#dev.watch #bagBtn svg{width:32px;height:36px}
+#bag{position:absolute;inset:0;z-index:9;display:none;align-items:flex-end;justify-content:center;background:rgba(12,10,8,.55)}
+#bag.on{display:flex}
+#bag .sack{position:relative;width:min(92%,420px);max-height:78%;overflow:auto;margin-bottom:18px;padding:46px 18px 18px;border-radius:26px 26px 18px 18px;color:#2e241d;
+ background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),radial-gradient(circle at 30% 20%,#b99a72,#8f7352 70%);
+ box-shadow:inset 0 0 0 3px #3b302a,inset 0 0 0 9px rgba(0,0,0,0),0 10px 30px rgba(0,0,0,.6);animation:bagIn .28s ease-out}
+#bag .sack:before{content:"";position:absolute;inset:8px;border:2px dashed rgba(240,228,206,.75);border-radius:20px 20px 12px 12px;pointer-events:none}
+#bag .sack:after{content:"";position:absolute;right:26px;top:46px;width:38px;height:30px;background:#5b6b8c;opacity:.55;border:1.5px dashed #e6dfd3;transform:rotate(8deg);border-radius:3px}
+@keyframes bagIn{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+#bag .tag{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-2deg);background:#e6dbc6;border:2px solid #3b302a;padding:2px 18px;border-radius:6px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+#bag .tag:after{content:"";position:absolute;inset:3px;border:1px dashed #a8987e;border-radius:3px}
+#bag h4{margin:14px 4px 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#f1e6d0;text-shadow:0 1px 0 #3b302a;font-weight:600;position:relative}
+#bag .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+#bag .it{position:relative;background:#e6dbc6;border:2px solid #3b302a;border-radius:8px 10px 7px 11px;padding:8px 4px 6px;text-align:center;font-size:12px;line-height:1.2}
+#bag .it:nth-child(3n+2){background:#d9c9ab;transform:rotate(1deg)}#bag .it:nth-child(3n){background:#cfd3c4;transform:rotate(-1deg)}
+#bag .it:before{content:"";position:absolute;inset:3px;border:1px dashed #a8987e;border-radius:6px;pointer-events:none}
+#bag .it svg{width:34px;height:34px;display:block;margin:0 auto 2px}
+#bag .it b{display:block;font-size:16px;font-weight:600}
+#bag .it.off{opacity:.42}
+#bag .row2{display:flex;gap:8px;margin-top:14px;position:relative}
+#bag .row2 button{flex:1;background:#3b302a;color:#efe6d6;border:2px dashed #a8987e}
+#bag .row2 button.eat{background:#c9604a;color:#1d1b19;border-color:#3b302a}
+#bag .empty{color:#f1e6d0;font-size:13px;margin:2px 4px}
 #vit{position:absolute;right:14px;top:40px;display:grid;gap:5px;z-index:4;pointer-events:none;opacity:.88}
 #vit div{display:flex;align-items:center;gap:6px;justify-content:flex-end}
 #vit svg{width:12px;height:12px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1473,7 +1501,33 @@ function survStep(dt){const V=S.surv;V.comida=Math.max(0,V.comida-dt*.2);
  if(S.sleep||S.inHut)V.salud=Math.min(100,V.salud+dt*.5);else if(V.comida<15)V.salud=Math.max(10,V.salud-dt*.25);else if(V.comida>50)V.salud=Math.min(100,V.salud+dt*.12);
  if((V.comida<15||V.salud<30)&&Date.now()-weakSaid>9e4&&toastT<=0){weakSaid=Date.now();say(V.comida<15?'Tienes hambre':'Te sientes débil',V.comida<15?'Come algo: pesca, caza o junta bayas. Caminas más lento':'Come y descansa en tu choza para recuperarte',5)}
  vitT-=dt;if(vitT<=0){vitT=.5;drawVit()}}
-function drawVit(){const V=S.surv,an=(S.needs.calma+S.needs.alegria)/2,row=(ic,col,v,l)=>'<div class="'+(v<25?'low':'')+'" title="'+l+'"><svg viewBox="0 0 24 24" stroke="'+col+'">'+ic+'</svg><i><b style="width:'+Math.round(v)+'%;background:'+col+'"></b></i></div>';
+
+/* ---------- Mochila ---------- */
+const BAGI={
+ bayas:['Bayas','<circle cx="12" cy="20" r="6" fill="#9c3a3a"/><circle cx="21" cy="17" r="6" fill="#b8324a"/><circle cx="17" cy="25" r="6" fill="#8a2f3a"/><path d="M17 11q2-5 7-6" stroke="#5c6b48" stroke-width="2.5" fill="none"/><path d="M18 9q5 0 7 3q-5 2-7-3z" fill="#6f7d58"/>'],
+ pescado:['Pescado','<path d="M5 18q9-10 20-2l5-5v14l-5-5q-11 8-20-2z" fill="#7d8f9a"/><circle cx="11" cy="16" r="1.6" fill="#1d1916"/><path d="M14 13q2 5 0 10" stroke="#3b302a" stroke-width="1.2" fill="none" stroke-dasharray="2 2"/>'],
+ carne:['Carne','<path d="M7 20q-2-10 8-12q12-2 13 8q0 9-11 10q-8 1-10-6z" fill="#a8503f"/><path d="M12 14q6-3 11 1" stroke="#e8c9b0" stroke-width="2" fill="none"/><path d="M26 24l4 4" stroke="#e6dfd3" stroke-width="4" stroke-linecap="round"/>'],
+ madera:['Madera','<rect x="5" y="9" width="24" height="7" rx="3.5" fill="#8a6448"/><rect x="7" y="18" width="24" height="7" rx="3.5" fill="#6b5236"/><ellipse cx="29" cy="12.5" rx="2.6" ry="3.5" fill="#c8a272"/><ellipse cx="31" cy="21.5" rx="2.6" ry="3.5" fill="#c8a272"/>'],
+ piedra:['Piedra','<path d="M5 26q-2-9 6-12q5-6 12-2q8 1 8 10q0 6-6 6H9q-4 0-4-2z" fill="#9a9286"/><path d="M12 15q3 4 1 9M22 13q-2 5 2 8" stroke="#6b665e" stroke-width="1.4" fill="none"/>'],
+ cuarzo:['Cuarzo','<path d="M9 28l-2-12l4-6l3 8zM14 28l1-18l4-5l3 7l-2 16zM22 28l2-12l5 4l-1 8z" fill="#d9e4ea"/><path d="M15 10l4-5M19 5l1 21" stroke="#9fb2bd" stroke-width="1" fill="none"/>'],
+ gotas:['Gotas','<path d="M17 5q11 12 0 22q-11-10 0-22z" fill="#cfe9ff"/><path d="M13 18q1 4 4 5" stroke="#fff" stroke-width="1.6" fill="none"/>']};
+const BAGT={cana:'<path d="M6 30L27 5M27 5q4 10 2 22" stroke="#6b5236" stroke-width="2.4" fill="none"/><circle cx="29" cy="27" r="2.5" fill="#c9604a"/>',lazo:'<ellipse cx="19" cy="13" rx="9" ry="7" fill="none" stroke="#a5774d" stroke-width="3"/><path d="M14 19q-4 6-8 11" stroke="#a5774d" stroke-width="3" fill="none"/>',hacha:'<path d="M10 30L24 8" stroke="#8a6448" stroke-width="3.4"/><path d="M20 6q9-2 11 7l-8 2z" fill="#7d8378"/>',pico:'<path d="M17 30V10" stroke="#8a6448" stroke-width="3.4"/><path d="M5 12q12-9 24 0q-12-4-24 0z" fill="#7d8378"/>',martillo:'<path d="M17 30V12" stroke="#8a6448" stroke-width="3.4"/><rect x="9" y="6" width="17" height="8" rx="2" fill="#7d8378"/>',cincel:'<path d="M17 30V14" stroke="#8a6448" stroke-width="4"/><path d="M14 14h6l-3-10z" fill="#cfe6ea"/>'};
+function bagIco(svg){return '<svg viewBox="0 0 34 34" stroke="#3b302a" stroke-width="1.6" stroke-linejoin="round">'+svg+'</svg>'}
+function bagCount(){const I=inv();return ['bayas','pescado','carne','madera','piedra','cuarzo'].reduce((a,k)=>a+(I[k]||0),0)}
+function bagBadge(){const e=document.querySelector('#bagBtn em');if(!e)return;const n=bagCount();e.textContent=n>99?'99+':n;e.style.display=n?'':'none'}
+function drawBag(){const I=inv(),it=(k,n,off)=>'<div class="it'+(off?' off':'')+'">'+bagIco(BAGI[k][1])+'<b>'+n+'</b>'+BAGI[k][0]+'</div>';
+ const food=['bayas','pescado','carne'],mat=['madera','piedra','cuarzo'],nf=food.reduce((a,k)=>a+I[k],0);
+ let h='<div class="sack" role="dialog" aria-label="Mochila"><span class="tag">Mochila</span>';
+ h+='<h4>Comida</h4><div class="grid">'+food.map(k=>it(k,I[k],!I[k])).join('')+'</div>';
+ h+='<h4>Materiales</h4><div class="grid">'+mat.map(k=>it(k,I[k],!I[k])).join('')+it('gotas',S.drops,0)+'</div>';
+ h+='<h4>Herramientas</h4>'+(S.tools.length?'<div class="grid">'+Object.keys(TOOLS).map(k=>'<div class="it'+(S.tools.includes(k)?'':' off')+'">'+bagIco(BAGT[k]||'')+TOOLS[k].l+'</div>').join('')+'</div>':'<p class="empty">Aún no tienes herramientas. Ceiba las hace en el Taller del Pueblo.</p>');
+ h+='<div class="row2"><button class="eat" data-b="eat"'+(nf?'':' disabled')+'>Comer algo</button><button data-b="close">Cerrar</button></div></div>';
+ $('bag').innerHTML=h}
+function openBag(on){if(on){drawBag();try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}$('bag').classList.toggle('on',!!on)}
+(function(){const d=$('dev');d.insertAdjacentHTML('beforeend','<button id="bagBtn" aria-label="Abrir mochila"><svg viewBox="0 0 46 50"><path d="M12 14q-2-8 11-8t11 8" fill="none" stroke="#3b302a" stroke-width="3"/><path d="M8 18q-4 26 3 28h24q7-2 3-28q-15-6-30 0z" fill="#a8875f" stroke="#3b302a" stroke-width="2.2"/><path d="M11 22q12-4 24 0" stroke="#e6dfd3" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/><path d="M12 24q11 6 22 0" fill="none" stroke="#3b302a" stroke-width="2"/><rect x="26" y="30" width="9" height="9" rx="1.5" fill="#5b6b8c" stroke="#e6dfd3" stroke-dasharray="2 2" transform="rotate(8 30 34)"/><path d="M14 32l4 4M18 32l-4 4" stroke="#3b302a" stroke-width="1.4"/></svg><em></em></button><div id="bag"></div>');
+ $('bagBtn').onclick=e=>{e.stopPropagation();openBag(true)};
+ $('bag').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='bag')openBag(false);return}if(b.dataset.b==='close')openBag(false);else if(b.dataset.b==='eat'){eat();drawBag();bagBadge()}}})();
+function drawVit(){bagBadge();const V=S.surv,an=(S.needs.calma+S.needs.alegria)/2,row=(ic,col,v,l)=>'<div class="'+(v<25?'low':'')+'" title="'+l+'"><svg viewBox="0 0 24 24" stroke="'+col+'">'+ic+'</svg><i><b style="width:'+Math.round(v)+'%;background:'+col+'"></b></i></div>';
  $('vit').innerHTML=row('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>','#c9604a',V.salud,'Salud')+row('<path d="M5 11h14a7 6 0 0 1-14 0z"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4"/>','#d9a05a',V.comida,'Comida')+row('<circle cx="12" cy="12" r="8"/><path d="M9 14q3 3 6 0"/><circle cx="9.5" cy="10" r=".6"/><circle cx="14.5" cy="10" r=".6"/>','#8fa8c8',an,'Ánimo')}
 function tallerSvg(){const O='#2e241d',f=c=>'fill="'+c+'" stroke="'+O+'" stroke-width="1.8" stroke-linejoin="round"';let s='<ellipse rx="120" ry="16" fill="#120d0a" opacity=".22"/>';
  s+='<rect x="-100" y="-12" width="200" height="12" '+f('#9d978b')+'/><rect x="-92" y="-96" width="184" height="84" '+f('#8a6448')+'/>';for(let y=-89;y<-12;y+=7)s+='<path d="M-92 '+y+'h184" stroke="#5e4330" stroke-width="1"/>';
@@ -1635,7 +1689,7 @@ function mapStep(dt,ts){
  mapWarn-=dt;
  const busy=(TR&&TR.ph!=='walk'&&!TR.back)||game||dlg||$('pick').classList.contains('on')||$('moods').classList.contains('on')||$('sense').classList.contains('on');
  const working=workStep(dt);fishStep(dt,ts);const stop=busy||S.sleep||S.inHut||working||(fishS&&!((jy.on&&jy.mag>.3)||walkDir||walkY));if(S.inHut)mTgt=null;
- let tx=0,ty=0;const MAX=135*(S.surv.comida<15||S.surv.salud<30?.7:1);
+ let tx=0,ty=0;const MAX=135;
  if(!stop){
   if(jy.on&&jy.mag>.12){tx=jy.vx*MAX*(jy.mag>.85?1.25:jy.mag);ty=jy.vy*MAX*(jy.mag>.85?1.25:jy.mag);mTgt=null}
   else if(walkDir||walkY){const l=Math.hypot(walkDir,walkY);tx=walkDir/l*MAX;ty=walkY/l*MAX;mTgt=null}
@@ -1742,7 +1796,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.11-37f0b8';
+const VERSION='2026.12.11-7bb867';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
