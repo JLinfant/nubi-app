@@ -23,7 +23,7 @@ const SURVEY=[
 ];
 
 function fresh(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(5));r.forEach(x=>c+=a[x%a.length]);
- return {code:'NUBI-'+c,age:null,consent:false,start:null,opens:0,days:{},secs:{},sessions:[],checkins:{},survey:null,lastSurveyAsk:0,installed:false,v:VERSION}}
+ return {code:'__CODE__-'+c,age:null,consent:false,start:null,opens:0,days:{},secs:{},sessions:[],checkins:{},survey:null,lastSurveyAsk:0,installed:false,v:VERSION}}
 let T;try{T=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){T=fresh()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
 const game=()=>{try{return JSON.parse(localStorage.getItem(GAME_KEY)||'null')||{}}catch(e){return{}}};

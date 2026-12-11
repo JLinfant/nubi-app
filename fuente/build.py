@@ -13,7 +13,9 @@ game_key = m.group(1) if m else 'nubi-v2'
 if '--nombre' in sys.argv: name = sys.argv[sys.argv.index('--nombre')+1]
 else:
     h = re.search(r'<h1>([^<]+)</h1>', html); name = h.group(1).strip() if h else 'Nubi'
-def N(t): return t.replace('Nubi', name)
+import unicodedata
+code = ''.join(c for c in unicodedata.normalize('NFD', name) if c.isalpha() and ord(c)<128)[:4].upper() or 'APP'
+def N(t): return t.replace('Nubi', name).replace('__CODE__', code)
 ver = datetime.date.today().strftime('%Y.%m.%d') + '-' + hashlib.sha1((html+css+js).encode()).hexdigest()[:6]
 html = re.sub(r'<meta name="claude:[^>]*>\n?', '', html)
 html = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\n?', '', html)
