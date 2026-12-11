@@ -194,6 +194,20 @@ aside.open{transform:translate(-50%,0)}
 #rsvg .hs{cursor:pointer}#rsvg .hs:hover{filter:brightness(1.12)}
 #dev.inroom #act,#dev.inroom #mode,#dev.inroom #quest,#dev.inroom .walk,#dev.inroom #coach{display:none!important}
 #dev.watch #rtitle{left:30px;top:30px;font-size:12px}#dev.watch #rtitle small{display:none}#dev.watch #rbtns{left:24px;right:60px;bottom:8px;gap:4px}#dev.watch #rbtns button{min-height:28px;font-size:11px;padding:0 8px}
+
+#rsvg{transition:transform .45s ease}#room.talk #rsvg{transform:translateY(-34%)}#room.talk #rtitle{opacity:0}
+#dlg .op{grid-template-columns:1fr 1fr}#dlg .op button{min-height:44px!important;line-height:1.2;padding:4px 10px!important}#dlg .op button small{display:block;margin:0}
+#dlg{position:absolute;left:10px;right:10px;bottom:66px;display:none;background:rgba(22,20,18,.95);border:1px solid #5a4c3f;border-radius:16px;padding:12px 14px 10px;color:#e6dfd3;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#dlg.on{display:block;animation:dlgIn .25s ease}@keyframes dlgIn{from{transform:translateY(14px);opacity:0}}
+#dlg::before{content:'';position:absolute;inset:4px;border-radius:12px;border:1px dashed rgba(201,138,90,.3);pointer-events:none}
+#dlg b{display:block;color:#e8b98c;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+#dlg p{margin:0 0 8px;font-size:15px;line-height:1.4;min-height:42px}
+#dlg .op{display:grid;gap:6px}
+#dlg .op button{min-height:38px;text-align:left;padding:0 12px;border:1px solid #4d4339;background:rgba(255,255,255,.03);font-size:14px;border-radius:12px!important;position:relative}
+#dlg .op button small{color:#a99c8a;font-size:12px;margin-left:6px}
+#dlg .op button.no{opacity:.55}
+#dlg .op button:active{background:rgba(201,138,90,.2)}
+#dev.watch #dlg{left:20px;right:20px;bottom:42px;padding:8px}#dev.watch #dlg p{font-size:11px;min-height:0}#dev.watch #dlg .op button{min-height:26px;font-size:11px}
 /* misión activa */
 #quest{position:absolute;left:12px;top:42px;padding-left:34px!important;max-width:min(62%,250px);z-index:4;display:flex;gap:9px;align-items:flex-start;padding:8px 11px 9px 9px;border-radius:14px;
  background:rgba(24,22,20,.72);border:1px solid #3a342e;color:#e6dfd3;text-align:left;min-height:0;backdrop-filter:blur(3px);transition:opacity .3s}
@@ -257,7 +271,7 @@ aside.open{transform:translate(-50%,0)}
 <rect x="-60" y="-60" width="420" height="620" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply" pointer-events="none"/>
 <g id="game"></g><g id="joy" pointer-events="none"></g>
 </svg>
-<div id="room" aria-live="polite"><svg id="rsvg" viewBox="14 -40 272 600" preserveAspectRatio="xMidYMax slice"></svg><div id="rtitle"></div><div id="rbtns"></div></div><div id="hud"><span id="hName">Brisa</span><span id="clock">--:--</span><span id="drops">0 gotas</span></div>
+<div id="room" aria-live="polite"><svg id="rsvg" viewBox="14 -40 272 600" preserveAspectRatio="xMidYMax slice"></svg><div id="rtitle"></div><div id="dlg" role="dialog" aria-live="polite"></div><div id="rbtns"></div></div><div id="hud"><span id="hName">Brisa</span><span id="clock">--:--</span><span id="drops">0 gotas</span></div>
 <p id="msg"><span id="mTxt">Hola</span><span id="sub"></span></p>
 <button id="quit">Salir</button><div id="bar"><svg class="stitch" aria-hidden="true"><path id="stA" fill="none" stroke="#7a6a5a" stroke-width="1.2" stroke-dasharray="4 5"/><path id="stB" fill="none" stroke="#7a6a5a" stroke-width="1.2" stroke-dasharray="4 5"/></svg>
 <button id="bBreath" class="rb main" data-r="1" data-a="95" aria-label="Respirar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 13h14a3 3 0 1 1-3 3"/><path d="M3 17h5"/></svg><span>Respirar</span><em class="bd"></em></button><button id="bFeed" class="rb" data-r="1" data-a="135" aria-label="Comer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7 0 0 1-18 0z"/><path d="M9 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4"/></svg><span>Comer</span><em class="bd"></em></button><button id="bPlay" class="rb" data-r="1" data-a="175" aria-label="Jugar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3.5 3.5 3.5 12.5 0 16M12 4c-3.5 3.5-3.5 12.5 0 16"/></svg><span>Jugar</span><em class="bd"></em></button><button id="bSleep" class="rb" data-r="2" data-a="172" aria-label="Dormir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></svg><span>Dormir</span><em class="bd"></em></button>
@@ -954,8 +968,10 @@ function roomTaller(){const O='#2e241d';let g='<rect x="-40" y="-200" width="380
  g+='<g class="hs" data-h="banco"><rect x="150" y="330" width="140" height="14" fill="#a5774d" stroke="'+O+'" stroke-width="2"/><path d="M160 344v70M280 344v70M160 390h120" stroke="'+O+'" stroke-width="6"/><path d="M160 344v70M280 344v70M160 390h120" stroke="#8a6448" stroke-width="3"/><rect x="250" y="316" width="22" height="14" fill="#7d8378" stroke="'+O+'"/><path d="M180 330l30 -6l2 6z" fill="#e8dcc6" stroke="'+O+'"/>';
  for(let i=0;i<3;i++)g+='<rect x="'+(196+i*6)+'" y="'+(318-i*4)+'" width="40" height="5" fill="#c8a272" stroke="'+O+'" stroke-width=".8"/>';g+='</g>';
  g+='<path d="M150 0v40" stroke="'+O+'" stroke-width="2"/><path d="M134 40h32l-6 12h-20z" fill="#3d3631" stroke="'+O+'"/><circle cx="150" cy="58" r="30" fill="#ffd27a" opacity=".18"/>';
- g+='<g transform="translate(240 470) scale(-.5 .5)">'+doll('musgo','#6f7d58')+'</g><path d="M222 440h36v-46h-36z" fill="#8a6a4c" opacity=".0"/>';
- g+=petIn(110,470,.62,false);return g}
+ g+='<g class="hs" data-h="npc"><ellipse cx="200" cy="456" rx="22" ry="5" fill="#120d0a" opacity=".3"/><path d="M182 456V430h36v26" fill="#8a6448" stroke="'+O+'" stroke-width="2"/><ellipse cx="200" cy="430" rx="18" ry="5" fill="#c8a272" stroke="'+O+'" stroke-width="1.6"/><path d="M190 430a10 3 0 0 0 20 0" fill="none" stroke="#a5774d"/><rect x="186" y="424" width="28" height="5" fill="#e8dcc6" stroke="'+O+'" stroke-width="1"/>';
+ g+='<ellipse cx="242" cy="456" rx="22" ry="5" fill="#120d0a" opacity=".3"/><g id="npcB"><g transform="translate(242 420) scale(-.52 .52)">'+doll('musgo','#6f7d58')+'<path d="M-26 0h52l4 40h-60z" fill="#8a6a4c" stroke="#2e241d" stroke-width="2"/><path d="M-20 6h40M-8 16h16" stroke="#c8a272" stroke-width="2"/><rect x="10" y="8" width="8" height="12" fill="#c8a272" stroke="#2e241d"/></g></g>';
+ g+='<g id="npcH"><path d="M0 0L-26 -2" stroke="#2e241d" stroke-width="5" stroke-linecap="round"/><path d="M0 0L-26 -2" stroke="#a5774d" stroke-width="3" stroke-linecap="round"/><rect x="-34" y="-9" width="12" height="15" rx="2" fill="#7d8378" stroke="#2e241d" stroke-width="1.5"/></g></g><g id="npcFx"></g><g id="npcSay"></g>';
+ g+=petIn(96,470,.62,false);return g}
 function roomPesca(ts){const W=curW(),n=isNight(),sk=n?['#141a2c','#2a3550']:W.sky||['#9fb0b8','#d8dcd2'];
  let g='<defs><linearGradient id="rsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sk[0]+'"/><stop offset="1" stop-color="'+sk[1]+'"/></linearGradient><linearGradient id="rwt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+mix(sk[1],'#5d7f8c',.5)+'"/><stop offset="1" stop-color="#2f4650"/></linearGradient></defs><rect x="-40" y="-200" width="380" height="900" fill="url(#rsk)"/>';
  if(n)g+='<circle cx="230" cy="80" r="14" fill="#efe6c8"/>';else g+='<circle cx="220" cy="110" r="26" fill="#f6e7b0" opacity=".7"/>';
@@ -972,26 +988,79 @@ function rodDraw(ts){const e=document.getElementById('rrod');if(!e)return;const 
  else o+='<path d="M176 300v40" stroke="#e6dfd3" stroke-width="1" opacity=".7"/>';
  e.innerHTML=o;const w=document.getElementById('rwav');if(w){let h='';for(let i=0;i<9;i++){const y=270+i*24,x=((ts/40+i*57)%340)-40;h+='<path d="M'+x.toFixed(0)+' '+y+'h'+(30+i*3)+'" stroke="#c8dde2" stroke-width="1.4" opacity="'+(.18+i*.03).toFixed(2)+'" stroke-linecap="round"/>'}w.innerHTML=h}}
 const ROOMS={cabana:{t:'Tu cabaña',d:()=>(S.inHut&&isNight()?'Aquí nada puede entrar. ':'')+'Toca la cama, la mesa o la chimenea',draw:roomCabana,btn:()=>[['cama',S.sleep?'Despertar':'Dormir'],['mesa','Comer'],['fuego','Avivar el fuego'],['obra','Decorar']]},
- taller:{t:'Taller del Pueblo',d:()=>'Toca el tablero, los planos o el banco',draw:roomTaller,btn:()=>[['herr','Herramientas'],['planos','Comprar diseños']]},
+ taller:{t:'Taller del Pueblo',d:()=>'Ceiba, la carpintera, trabaja aquí. Tócala para hablar',draw:roomTaller,btn:()=>dlg?[]:[['npc','Hablar con Ceiba']]},
  pesca:{t:'Estanque',d:()=>'Lanza y espera a que el corcho se hunda',draw:roomPesca,btn:()=>rf&&rf.cast?[['jala',rf.bite?'¡Jala!':'Esperando…']]:[['lanzar','Lanzar el anzuelo']]}};
-function enterRoom(k){room=k;rf=null;if(k==='cabana')S.inHut=true;if(k==='pesca'){rfCount=0;const W=regAt(S.mx,S.my);ROOMS.pesca.t='Estanque · '+(W?W.name:'')}walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;fishS=null;
+function enterRoom(k){room=k;rf=null;closeDlg();if(k==='taller'){npc={a:0,ph:0,say:'¡Pasa, pasa!',sayT:2.5,craft:0,fx:[],fly:null,face:0}}if(k==='cabana')S.inHut=true;if(k==='pesca'){rfCount=0;const W=regAt(S.mx,S.my);ROOMS.pesca.t='Estanque · '+(W?W.name:'')}walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;fishS=null;
  $('room').classList.add('on');$('dev').classList.add('inroom');drawRoom();save()}
-function exitRoom(){if(room==='cabana'){S.inHut=false;S.sleep=false;sleepBtn()}room=null;rf=null;$('room').classList.remove('on');$('dev').classList.remove('inroom');mNear=null;save();say(...idleMsg())}
-function drawRoom(){if(!room)return;const R=ROOMS[room];$('rsvg').innerHTML=R.draw(performance.now());$('rtitle').innerHTML=R.t+'<small>'+R.d()+'</small>';
+function exitRoom(){closeDlg();if(room==='cabana'){S.inHut=false;S.sleep=false;sleepBtn()}room=null;rf=null;$('room').classList.remove('on');$('dev').classList.remove('inroom');mNear=null;save();say(...idleMsg())}
+function drawRoom(){if(!room)return;const R=ROOMS[room];$('room').style.background={cabana:'#5e4330',taller:'#6e5a46',pesca:'#2f4650'}[room];$('rsvg').innerHTML=R.draw(performance.now());$('rtitle').innerHTML=R.t+'<small>'+R.d()+'</small>';
  $('rbtns').innerHTML='<button class="out" data-r="salir">‹ Salir</button>'+R.btn().map(([k,l])=>'<button data-r="'+k+'" class="'+(k==='jala'&&rf&&rf.bite?'bite':k==='lanzar'?'go':'')+'">'+l+'</button>').join('')}
 function roomAct(k){if(k==='salir'){exitRoom();return}
  if(k==='cama'){S.sleep=!S.sleep;sleepBtn();say(S.sleep?'Buenas noches':'¡Buenos días!',S.sleep?'Dormir en tu cabaña recupera salud y energía':'',3);if(!S.sleep)joy=2;drawPet()}
  else if(k==='mesa'){$('bFeed').click()}
  else if(k==='fuego'){give('calma',6);S.surv.salud=Math.min(100,S.surv.salud+2);say('El fuego crepita','Te calienta y te calma un poco',2.5)}
  else if(k==='obra'){openTab('choza')}
- else if(k==='herr'||k==='planos'||k==='banco'){openTab('taller')}
+ else if(k==='npc'||k==='banco'){talk('hola');return}else if(k==='herr'){talk('herr');return}else if(k==='planos'){talk('disenos');return}
  else if(k==='lanzar'){if(!S.tools.includes('cana')){say('Necesitas una caña','Fabrícala en el Taller del Pueblo',4);return}rf={cast:1,t:rnd(2,4.5),bite:0}}
  else if(k==='jala'){if(!rf)return;if(!rf.bite){rf=null;say('Jalaste muy pronto','Espera a que el corcho se hunda',2.5)}else{rf=null;const n=1+(Math.random()<.35?1:0);inv().pescado+=n;rfCount+=n;st('pescado',n);say('+'+n+' pescado','Lánzalo otra vez o sal del estanque',3)}}
  save();drawRoom()}
-function roomStep(dt,ts){if(room==='cabana'){const f=document.getElementById('rfire');if(f){const a=Math.sin(ts/90)*4,b=Math.cos(ts/70)*3;f.setAttribute('d','M212 356Q'+(214+b)+' '+(326+a)+' 226 '+(306+a)+'Q228 '+(322)+' 234 '+(300-b)+'Q'+(242+a)+' 324 246 '+(312+b)+'Q'+(254)+' 334 252 356Z')}}
+function roomStep(dt,ts){if(room==='taller')npcStep(dt,ts);if(room==='cabana'){const f=document.getElementById('rfire');if(f){const a=Math.sin(ts/90)*4,b=Math.cos(ts/70)*3;f.setAttribute('d','M212 356Q'+(214+b)+' '+(326+a)+' 226 '+(306+a)+'Q228 '+(322)+' 234 '+(300-b)+'Q'+(242+a)+' 324 246 '+(312+b)+'Q'+(254)+' 334 252 356Z')}}
  if(room==='pesca'){if(rf&&rf.cast){if(!rf.bite){rf.t-=dt;if(rf.t<=0){rf.bite=1.2;try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}drawRoom()}}else{rf.bite-=dt;if(rf.bite<=0){rf=null;say('Se escapó','Inténtalo otra vez',2.5);drawRoom()}}}rodDraw(ts)}}
 $('rbtns').onclick=e=>{const b=e.target.closest('button');if(b)roomAct(b.dataset.r)};
 $('rsvg').addEventListener('click',e=>{const h=e.target.closest('.hs');if(h)roomAct(h.dataset.h)});
+/* ---------- Ceiba, la carpintera ---------- */
+let npc=null,dlg=null;
+const TOOLWHY={hacha:'Con esto talas el doble.',pico:'Pica fuerte y ya podrás sacar cuarzo.',martillo:'Sin martillo no hay muros que aguanten.',cincel:'Para arcos y vitrales finos.',cana:'Paciencia y muñeca suelta, así se pesca.',lazo:'Despacito, sin correr, o se te van.'};
+function npcData(){if(!S.npc)S.npc={visits:0,gift:'',met:0};return S.npc}
+function needShort(n){return Object.entries(n).map(([k,v])=>v+' '+k).join(', ')}
+function missingTxt(n){const I=inv();return Object.entries(n).filter(([k,v])=>(I[k]||0)<v).map(([k,v])=>(v-(I[k]||0))+' de '+k).join(' y ')}
+function say2(t,secs){if(npc){npc.say=t;npc.sayT=secs||2.5}}
+const NODES={
+ hola(){const N=npcData(),h=new Date().getHours(),V=S.surv,I=inv();N.visits++;let t;
+  if(!N.met){N.met=1;t='¡Hola! Soy Ceiba, la carpintera del pueblo. Aquí la madera y la piedra se vuelven herramientas… y casas. ¿Qué te trae?'}
+  else{const sal=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';t=sal+', '+S.name+'. ';
+   if(V.comida<30&&N.gift!==dayKey(new Date())){N.gift=dayKey(new Date());I.bayas+=3;t+='Uy, traes cara de hambre. Toma, te regalo 3 bayas de mi canasta. ';npc.fly={t:0,txt:'+3 bayas'}}
+   else if(isNight())t+='Afuera ya andan las sombras. Aquí adentro estás a salvo. ';
+   else{const can=Object.entries(TOOLS).find(([k,x])=>!S.tools.includes(k)&&canPay(x.need));t+=can?'Traes buena carga. Te alcanza para un '+can[1].l.toLowerCase()+'. ':'¿En qué te ayudo hoy? '}}
+  return {t,o:[['herr','Fabrícame una herramienta'],['disenos','Quiero ver planos de cabañas'],['consejo','¿Algún consejo?'],['adios','Nada, solo pasaba a saludar']]}},
+ herr(){npc.face=1;const L=Object.entries(TOOLS).filter(([k])=>!S.tools.includes(k));
+  if(!L.length)return {t:'Ya te hice todo lo que sé hacer. ¡Cuídalas, que una buena herramienta dura años!',o:[['hola','Otra cosa'],['adios','Gracias, Ceiba']]};
+  return {t:'Elige y te lo hago aquí mismo. Tú pones el material.',o:L.map(([k,x])=>['craft:'+k,x.l+'<small>'+needShort(x.need)+'</small>',!canPay(x.need)]).concat([['hola','Mejor otra cosa']])}},
+ craft(k){const x=TOOLS[k];if(!canPay(x.need))return {t:'Me faltaría '+missingTxt(x.need)+'. '+(x.need.cuarzo?'El cuarzo brilla en las rocas; necesitas pico.':'Tala y pica un poco y vuelve, aquí te espero.'),o:[['herr','Ver otra herramienta'],['adios','Voy por material']]};
+  pay(x.need);npc.craft=2.2;npc.craftK=k;npc.say='';return {t:'¡Manos a la obra!',o:[],wait:1}},
+ crafted(k){S.tools.push(k);st('tools');const x=TOOLS[k];npc.fly={t:0,txt:x.l};return {t:'Listo: tu '+x.l.toLowerCase()+'. '+(TOOLWHY[k]||''),o:[['herr','Hazme otra'],['hola','Otra cosa'],['adios','¡Gracias!']]}},
+ disenos(){npc.face=-1;npc.plans=1;const L=Object.entries(DESIGNS);return {t:'Estos son mis planos. Cada cabaña cuenta una historia distinta.',o:L.map(([k,d])=>{const own=S.designs.includes(k);if(d.soon)return ['soon:'+k,d.l+'<small>todavía lo estoy dibujando</small>',true];return [(own?'usar:':'buy:')+k,d.l+'<small>'+(own?((S.hut.style||'rustica')===k?'la tuya':'ya es tuyo, usar'):d.cost.gotas+' gotas, '+d.cost.madera+' madera, '+d.cost.piedra+' piedra')+'</small>']}).concat([['hola','Otra cosa']])}},
+ buy(k){const d=DESIGNS[k],I=inv();if(S.drops<d.cost.gotas||I.madera<d.cost.madera||I.piedra<d.cost.piedra){const f=[];if(S.drops<d.cost.gotas)f.push((d.cost.gotas-S.drops)+' gotas');if(I.madera<d.cost.madera)f.push((d.cost.madera-I.madera)+' de madera');if(I.piedra<d.cost.piedra)f.push((d.cost.piedra-I.piedra)+' de piedra');return {t:'Me encanta que te guste. Te faltan '+f.join(', ')+'. Te lo aparto.',o:[['disenos','Ver otros'],['adios','Vuelvo luego']]}}
+  S.drops-=d.cost.gotas;I.madera-=d.cost.madera;I.piedra-=d.cost.piedra;S.designs.push(k);S.hut.style=k;npc.fly={t:0,txt:'Planos: '+d.l};drawMap();
+  return {t:'¡Trato hecho! Enrollo los planos y mañana… bueno, ahorita mismo, tu cabaña ya luce como '+d.l+'.',o:[['hola','Otra cosa'],['adios','¡Gracias!']]}},
+ usar(k){S.hut.style=k;drawMap();return {t:'Hecho, tu cabaña vuelve a ser '+DESIGNS[k].l+'. Lo que ya construiste se queda.',o:[['hola','Otra cosa'],['adios','Gracias']]}},
+ consejo(){const T=[];if(!S.tools.includes('cana'))T.push('Con 4 de madera te hago una caña. Cada mundo tiene un estanque al norte.');if(!S.tools.includes('lazo'))T.push('En el coto de caza, al sur, hay conejos. Si corres se espantan.');if(S.surv.comida<40)T.push('Primero come. Con hambre todo pesa el doble.');if(isNight())T.push('Si ves al Descosedor, respira hondo. Las sombras odian la calma.');
+  T.push('Mi abuela decía que cada puntada guarda algo que te calma. Por eso los muñecos de este pueblo están tan tranquilos.','La madera de los Gigantes es la más noble. Vale la pena el viaje.','Las bayas rojas vuelven a salir en un ratito. Los arbustos son generosos.');
+  return {t:T[Math.floor(Math.random()*Math.min(T.length,T.length>3?4:T.length))],o:[['consejo','Otro consejo'],['hola','Otra cosa'],['adios','Gracias']]}},
+ adios(){closeDlg();say2(['¡Cuídate!','¡Vuelve pronto!','Que no se te enfríe la cena'][Math.floor(Math.random()*3)],2.5);return null}
+};
+function talk(id){if(!npc)return;const[k,arg]=id.split(':');const f=NODES[k];if(!f)return;const r=f(arg);save();if(!r){drawRoom();return}
+ npc.face=npc.face||1;dlg={t:r.t,n:0,o:r.o,wait:r.wait};const D=$('dlg');D.classList.add('on');drawDlg();drawRoom()}
+function drawDlg(){const D=$('dlg');$('room').classList.toggle('talk',!!dlg);if(!dlg){D.classList.remove('on');D.innerHTML='';return}
+ const full=dlg.n>=dlg.t.length;D.innerHTML='<b>Ceiba · carpintera</b><p>'+dlg.t.slice(0,Math.floor(dlg.n))+(full?'':'<span style="opacity:.4">▍</span>')+'</p>'+(full&&!dlg.wait?'<div class="op">'+dlg.o.map(([k,l,dis])=>'<button data-o="'+k+'"'+(dis?' class="no"':'')+'>'+l+'</button>').join('')+'</div>':'')}
+function closeDlg(){dlg=null;if(npc){npc.plans=0}drawDlg()}
+$('dlg').onclick=e=>{const b=e.target.closest('button');if(b){talk(b.dataset.o);return}if(dlg&&dlg.n<dlg.t.length){dlg.n=dlg.t.length;drawDlg()}};
+function npcStep(dt,ts){if(!npc)return;const N=npc;
+ if(dlg&&dlg.n<dlg.t.length){const before=Math.floor(dlg.n);dlg.n+=dt*48;if(Math.floor(dlg.n)!==before)drawDlg()}
+ const working=N.craft>0,talking=!!dlg&&!working;
+ if(working){N.craft-=dt;N.ph+=dt*16;if(N.craft<=0){N.craft=0;const r=NODES.crafted(N.craftK);save();dlg={t:r.t,n:0,o:r.o};drawDlg();drawRoom()}}
+ else if(!talking)N.ph+=dt*5;
+ const sw=talking?0:Math.max(0,Math.sin(N.ph)),ang=talking?-35:-75+sw*85;
+ const h=document.getElementById('npcH');if(h)h.setAttribute('transform','translate(224 '+(talking?404:400)+') rotate('+(-ang).toFixed(1)+')');
+ const b=document.getElementById('npcB');if(b){const bob=talking?Math.sin(ts/160)*1.6:sw*1.5;b.setAttribute('transform','translate(0 '+bob.toFixed(1)+')')}
+ if(!talking&&Math.sin(N.ph)>.97&&!N.hit){N.hit=1;for(let i=0;i<(working?6:3);i++)N.fx.push({x:202+rnd(-6,6),y:424,vx:rnd(-40,40),vy:rnd(-70,-30),l:.6,c:working&&i%2?'#ffd27a':'#c8a272'});if(!working&&Math.random()<.25&&!N.sayT){N.say='tac, tac';N.sayT=.8}}
+ if(Math.sin(N.ph)<.5)N.hit=0;
+ N.fx=N.fx.filter(p=>(p.l-=dt)>0);N.fx.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt});
+ let fx=N.fx.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="2" fill="'+p.c+'" opacity="'+(p.l/.6).toFixed(2)+'"/>').join('');
+ if(N.fly){N.fly.t+=dt;const k=Math.min(1,N.fly.t/1),x=228+(110-228)*k,y=400-Math.sin(k*Math.PI)*70+(380-400)*k;fx+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle r="16" fill="#ffd27a" opacity=".25"/><rect x="-46" y="-28" width="92" height="18" rx="9" fill="#1d1b19" stroke="#c98a5a"/><text y="-15" text-anchor="middle" font-size="10" fill="#f0c9a4">'+N.fly.txt+'</text><circle r="6" fill="#f6e7b0" stroke="#2e241d"/></g>';if(N.fly.t>1.6)N.fly=null}
+ const e=document.getElementById('npcFx');if(e)e.innerHTML=fx;
+ const sy=document.getElementById('npcSay');if(sy){if(N.sayT>0){N.sayT-=dt;const w=Math.max(54,N.say.length*6.4+18);sy.innerHTML='<g transform="translate(244 '+(318+Math.sin(ts/300)*2).toFixed(1)+')"><rect x="'+(-w/2)+'" y="-16" width="'+w+'" height="24" rx="12" fill="#efe6d6" stroke="#2e241d" stroke-width="1.5"/><path d="M-4 8l6 9l4 -9z" fill="#efe6d6" stroke="#2e241d" stroke-width="1.5"/><path d="M-5 7h10" stroke="#efe6d6" stroke-width="3"/><text y="1" text-anchor="middle" font-size="11" fill="#2e241d">'+N.say+'</text></g>'}else{N.sayT=0;sy.innerHTML=''}}
+ const pl=document.querySelector('[data-h="planos"]');if(pl)pl.style.filter=N.plans?'drop-shadow(0 0 8px #ffd27a)':''}
 /* ---------- tutorial y tareas ---------- */
 const TUT=[
  {ev:'start',t:'Bienvenido a Hilvana',d:'Este mundo es una colcha de parches cosidos. Tu muñeco te acompaña y se calma cuando tú te calmas.',b:'Empezar'},
