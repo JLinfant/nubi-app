@@ -1067,7 +1067,7 @@ const NODES={
    if(V.comida<30&&N.gift!==dayKey(new Date())){N.gift=dayKey(new Date());I.bayas+=3;t+='Uy, traes cara de hambre. Toma, te regalo 3 bayas de mi canasta. ';npc.fly={t:0,txt:'+3 bayas'}}
    else if(isNight())t+='Afuera ya andan las sombras. Aquí adentro estás a salvo. ';
    else{const can=Object.entries(TOOLS).find(([k,x])=>!S.tools.includes(k)&&canPay(x.need));t+=can?'Traes buena carga. Te alcanza para un '+can[1].l.toLowerCase()+'. ':'¿En qué te ayudo hoy? '}}
-  return {t,o:(SAMPLE?[['ai','Platicar con Ceiba']]:[]).concat([['herr','Fabrícame una herramienta'],['disenos','Quiero ver planos de cabañas'],['consejo','¿Algún consejo?'],['adios','Nada, solo pasaba a saludar']])}},
+  return {t,o:[['ai','Platicar con Ceiba']].concat([['herr','Fabrícame una herramienta'],['disenos','Quiero ver planos de cabañas'],['consejo','¿Algún consejo?'],['adios','Nada, solo pasaba a saludar']])}},
  herr(){npc.face=1;const L=Object.entries(TOOLS).filter(([k])=>!S.tools.includes(k));
   if(!L.length)return {t:'Ya te hice todo lo que sé hacer. ¡Cuídalas, que una buena herramienta dura años!',o:[['hola','Otra cosa'],['adios','Gracias, Ceiba']]};
   return {t:'Elige y te lo hago aquí mismo. Tú pones el material.',o:L.map(([k,x])=>['craft:'+k,x.l+'<small>'+needShort(x.need)+'</small>',!canPay(x.need)]).concat([['hola','Mejor otra cosa']])}},
@@ -1088,7 +1088,7 @@ function talk(id){if(id==='hola'&&SAMPLE&&npc&&!(dlg&&dlg.pid)){aiStart('ceiba')
  npc.face=npc.face||1;dlg={t:r.t,n:0,o:r.o,wait:r.wait};const D=$('dlg');D.classList.add('on');drawDlg();drawRoom()}
 function drawDlg(){const D=$('dlg');$('room').classList.toggle('talk',!!dlg&&!!room);$('dev').classList.toggle('dlgon',!!dlg);if(!dlg){D.classList.remove('on');D.innerHTML='';return}D.classList.add('on');
  const who=dlg.who||'Ceiba · carpintera';if(dlg.think){D.innerHTML='<b>'+esc(who)+'</b><p><i class="th">'+esc(dlg.whoN||'')+' está pensando…</i></p>';return}
- const full=dlg.n>=dlg.t.length;D.innerHTML='<b>'+esc(who)+(dlg.ai?'<span class="ai">· piensa con IA</span>':'')+'</b><p>'+esc(dlg.t.slice(0,Math.floor(dlg.n)))+(full?'':'<span style="opacity:.4">▍</span>')+'</p>'+(full&&!dlg.wait?'<div class="op">'+dlg.o.map(([k,l,dis])=>'<button data-o="'+esc(k)+'"'+(dis?' class="no"':'')+'>'+l+'</button>').join('')+'</div>':'')}
+ const full=dlg.n>=dlg.t.length;D.innerHTML='<b>'+esc(who)+(dlg.ai?'<span class="ai">· mente propia</span>':'')+'</b><p>'+esc(dlg.t.slice(0,Math.floor(dlg.n)))+(full?'':'<span style="opacity:.4">▍</span>')+'</p>'+(full&&!dlg.wait?'<div class="op">'+dlg.o.map(([k,l,dis])=>'<button data-o="'+esc(k)+'"'+(dis?' class="no"':'')+'>'+l+'</button>').join('')+'</div>':'')}
 function closeDlg(){if(aiAbort){try{aiAbort.abort()}catch(e){}aiAbort=null}dlg=null;if(npc){npc.plans=0}drawDlg()}
 $('dlg').onclick=e=>{const b=e.target.closest('button');if(b){const o=b.dataset.o;if(dlg&&dlg.pid&&(o.startsWith('ai:')||o==='bye'||o.startsWith('act:'))){aiChoose(o);return}talk(o);return}if(dlg&&dlg.n<dlg.t.length){dlg.n=dlg.t.length;drawDlg()}};
 function npcStep(dt,ts){if(!npc)return;const N=npc;
@@ -1108,7 +1108,6 @@ function npcStep(dt,ts){if(!npc)return;const N=npc;
  const pl=document.querySelector('[data-h="planos"]');if(pl)pl.style.filter=N.plans?'drop-shadow(0 0 8px #ffd27a)':''}
 /* ---------- personajes con inteligencia ---------- */
 let SAMPLE=null,aiAbort=null;
-(async()=>{try{if(window.claude&&window.claude.use)SAMPLE=await window.claude.use('sample')}catch(e){SAMPLE=null}})();
 const PERS={
  ceiba:{n:'Ceiba',r:'la carpintera del Pueblo del Molino',p:'práctica, cálida, de humor seco; habla de madera, oficios y de su abuela costurera; fabrica herramientas y vende planos de cabañas'},
  self:{r:'el muñeco de tela que acompaña al jugador',p:'leal, tierno sin ser infantil, observador; nota cómo se siente el jugador y lo dice con sinceridad; le preocupa que coma y descanse'},
@@ -1124,31 +1123,61 @@ function pName(pid){return pid==='self'?S.name:pid==='ceiba'?'Ceiba':(TYPES[pid]
 function gameState(){const c=curQuest(),I=inv(),W=curW(),h=new Date().getHours();return {hora:pad(h)+':'+pad(new Date().getMinutes()),es_de_noche:isNight(),mundo:W.name,salud:Math.round(S.surv.salud),comida:Math.round(S.surv.comida),animo:Math.round((S.needs.calma+S.needs.alegria)/2),inventario:{madera:I.madera,piedra:I.piedra,cuarzo:I.cuarzo,pescado:I.pescado,carne:I.carne,bayas:I.bayas},gotas:S.drops,herramientas:S.tools,cabana:{etapa:S.hut.lvl,diseno:DESIGNS[S.hut.style||'rustica'].l},mision_actual:c?c.m.t:'viaje completo',nombre_del_muneco:S.name}}
 function memOf(pid){if(!S.mem)S.mem={};return S.mem[pid]||(S.mem[pid]=[])}
 const ACTS={give_bayas:'Regalar 3 bayas (solo si tiene hambre)',hint_mission:'Dar una pista de su misión actual',calm_breath:'Invitar a respirar juntos',craft_menu:'Ofrecer fabricar herramientas (solo Ceiba)',plans_menu:'Mostrar planos de cabañas (solo Ceiba)'};
-async function aiLine(pid,choice){const P=PERS[pid]||{r:'habitante de Hilvana',p:'amable'},D=dlg,hist=(D&&D.hist||[]).slice(-8).map(x=>x[0]+': '+x[1]).join('\n');
- const prompt='Eres '+pName(pid)+', '+P.r+', en Hilvana: un juego de calma y supervivencia suave donde muñecos de tela viven en mundos cosidos como una colcha. Tono sereno, onírico y algo surreal, para jugadores de 12 años en adelante. Nada de violencia explícita, romance, sustos fuertes ni temas adultos. Nunca pidas ni menciones datos personales reales. Personalidad: '+P.p+'.\n'+
- 'Hablas español de México, en primera persona, sin emojis, en máximo 40 palabras. Reacciona de verdad al estado del jugador y a lo que recuerdas; sé específico, no genérico.\n'+
- 'Estado del jugador (JSON): '+JSON.stringify(gameState())+'\nLo que recuerdas de este jugador: '+(memOf(pid).join(' | ')||'nada todavía, es la primera vez que hablan')+'\nConversación hasta ahora:\n'+(hist||'(empieza)')+'\nEl jugador '+(choice?'acaba de decir: "'+choice+'"':'se acerca a hablar contigo')+'.\n'+
- 'Acciones permitidas (usa "none" si no aplica): '+Object.entries(ACTS).map(([k,v])=>k+' = '+v).join('; ')+'.\n'+
- 'Responde SOLO con JSON: {"line":"lo que dices","options":["respuesta 1","respuesta 2","respuesta 3"],"action":"none","remember":"un dato breve y nuevo que quieras recordar del jugador, o vacío"}. Las options son respuestas cortas que el jugador podría decir (máximo 7 palabras cada una): una curiosa, una práctica sobre el juego y una para despedirse.';
- aiAbort=new AbortController();const r=await SAMPLE.json(prompt,{modelTier:'quick',cache:false,signal:aiAbort.signal});aiAbort=null;
- if(!r||typeof r.line!=='string')throw new Error('bad');return {line:r.line.slice(0,320),options:(Array.isArray(r.options)?r.options:[]).filter(x=>typeof x==='string').slice(0,3).map(x=>x.slice(0,60)),action:ACTS[r.action]?r.action:'none',remember:typeof r.remember==='string'?r.remember.slice(0,90):''}}
-function fallbackLine(pid,choice){const T=pid==='self'?(S.surv.comida<30?'Oye… tengo hambre. ¿Pescamos algo?':S.surv.salud<40?'Me siento cansado. ¿Vamos a la cabaña?':'Me gusta caminar contigo. Respira conmigo un momento.'):pid==='ceiba'?'La madera no se apura, y tú tampoco deberías.':(TIPS[(WORLDS.find(w=>w.pet===pid)||{}).id]||'Qué bueno verte por aquí.');return {line:choice&&/adiós|luego|voy/i.test(choice)?'Hasta pronto.':T,options:['¿Qué haces aquí?','¿Algún consejo?','Me tengo que ir'],action:'none',remember:''}}
-async function aiStart(pid){dlg={pid,who:pid==='self'?S.name+' · tu muñeco':pid==='ceiba'?'Ceiba · carpintera':pName(pid)+' · '+(PERS[pid]?PERS[pid].r.replace(/^(el|la|una|un) /,''):''),whoN:pName(pid),hist:[],t:'',n:0,o:[],ai:!!SAMPLE};walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;await aiTurn(null)}
-async function aiTurn(choice){const D=dlg;if(!D)return;D.think=true;drawDlg();if(npc&&D.pid==='ceiba')npc.say='';
- let r;try{r=SAMPLE?await aiLine(D.pid,choice):fallbackLine(D.pid,choice)}catch(e){if(e&&e.code==='not_granted')SAMPLE=null;r=fallbackLine(D.pid,choice);D.ai=false}
- if(dlg!==D)return;D.think=false;D.hist.push([pName(D.pid),r.line]);if(r.remember){const m=memOf(D.pid);if(!m.includes(r.remember)){m.push(r.remember);if(m.length>6)m.shift()}}
- const o=r.options.map((x,i)=>['ai:'+i,esc(x)]);D.opts=r.options;
- if(r.action==='give_bayas'){const k='gift_'+D.pid,dk=dayKey(new Date());if(S.mem[k]!==dk&&S.surv.comida<60){S.mem[k]=dk;inv().bayas+=3;if(npc&&D.pid==='ceiba')npc.fly={t:0,txt:'+3 bayas'};say('+3 bayas','Regalo de '+pName(D.pid),3)}}
- if(r.action==='hint_mission'){const c=curQuest();if(c)o.unshift(['act:mis','Ver la misión: '+esc(c.m.t)])}
- if(r.action==='calm_breath')o.unshift(['act:breath','Respirar juntos'])
- if(D.pid==='ceiba'){o.push(['herr','Fabrícame algo']);o.push(['disenos','Ver planos'])}
- if(!o.some(x=>x[0]==='bye'))o.push(['bye','Adiós']);
- D.t=r.line;D.n=0;D.o=o;save();drawDlg()}
+/* Mente propia: IA ligera dentro de la app, gratis y sin internet.
+   Cada personaje tiene rasgos, ánimo y afinidad contigo; elige qué decir según tu estado (utilidad),
+   recuerda lo que hablaron y combina frases para no repetirse. */
+const MIND={
+ ceiba:{open:['Mira nada más quién llegó.','Pásale, pásale.','Ah, eres tú. Qué gusto.'],close:['La madera no se apura.','Así es el oficio.','Ándale pues.'],lore:['Mi abuela cosía de noche, con una vela y mucha paciencia. De ella aprendí a no apurar nada.','El roble de los Gigantes tarda cien años en volverse viga. Por eso lo trato con respeto.','Cada herramienta guarda un poquito de la mano que la hizo.'],ask:'¿Cómo aprendiste el oficio?'},
+ self:{open:['Oye…','¿Sabes qué?','Estaba pensando…'],close:['Me gusta estar contigo.','Aquí estoy.','Vamos juntos, despacio.'],lore:['A veces sueño con una aguja plateada que me cose mientras duermo.','Siento que alguien me hizo con mucho cariño. Se me nota en las costuras.','Cuando respiras despacio, mis costuras se aflojan. Es lo más rico.'],ask:'¿Con qué sueñas?'},
+ brisa:{open:['¡Ey!','Qué viento tan bueno trajiste.','Hola, hola.'],close:['El viento siempre regresa.','Nos vemos en el camino.','Sigue soplando.'],lore:['El molino gira aunque nadie lo mire. Me gusta pensar que respira.','Una vez seguí una hoja tres días. Me llevó a una puerta sin casa.','Los caminos nuevos asustan menos si los caminas con alguien.'],ask:'¿A dónde vas tan contenta?'},
+ musgo:{open:['Hmm.','Llegaste.','Bienvenido, pequeño.'],close:['Despacio.','Los árboles esperan.','Respira como raíz.'],lore:['Los gigantes duermen de pie. Si escuchas, los oyes respirar.','Un árbol no se apura y aun así llega al cielo.','Cuando algo se ve enorme, nombra tres cosas que ves. Se hace pequeño.'],ask:'¿Qué escuchas en el bosque?'},
+ lechu:{open:['¿Y tú qué buscas hoy?','Te estaba observando.','Llegas justo a tiempo, ¿o tarde?'],close:['¿Lo pensarás?','Las preguntas también son respuestas.','Ve con cuidado por el puente.'],lore:['Guardo retazos con nombres bordados. Uno solo dice "A…". ¿Quién será?','Bajo el puente el agua repite lo que piensas. Piensa bonito.','Las ruinas no están tristes. Solo recuerdan mucho.'],ask:'¿Qué guardas en tus retazos?'},
+ farolin:{open:['¡Alto ahí, viajero! Era broma.','Bien, llegaste a salvo.','Mi farol te vio desde lejos.'],close:['La luz va contigo.','No temas a lo oscuro.','Aquí sigo de guardia.'],lore:['Las sombras huecas solo quieren que alguien las note. Respira y se deshacen en polillas.','Mi farol me lo dieron unas manos que ya no veo. Por eso lo cuido.','La noche no es mala. Solo es callada.'],ask:'¿Te dan miedo las sombras?'},
+ ascua:{open:['¡¿Viniste?! ¡Qué emoción!','¡Hola! Perdón, grité. Respiro…','¡Ah! ¡Eres tú!'],close:['Me voy a calmar. Uno, dos…','¡Vuelve pronto! Digo… vuelve pronto.','Gracias por no apurarte conmigo.'],lore:['Antes quemaba todo cuando me enojaba. Ahora cuento hasta seis.','El dedal que abrazo está tibio. Creo que alguien lo usó hace poco.','La lava se ve brava, pero también se enfría si espera.'],ask:'¿Cómo aprendiste a calmarte?'},
+ elio:{open:['Bienvenido al castillo.','Te esperaba, viajero.','La luz te trae.'],close:['El hilo plateado te guía.','Cuando todos respiran juntos, ella vuelve.','Ve en paz.'],lore:['Arriba hay un taller vacío con una silla y una canasta de hilos.','La Abuela cosió a cada muñeco con algo que la calmaba.','El hilo plateado se enciende cuando el mundo respira al mismo tiempo.'],ask:'¿Quién es la Abuela?'},
+ cempa:{open:['¡Qué bonito verte!','Hola, corazón de tela.','Llegaste con las flores.'],close:['Recordar también es abrazar.','Que nadie se te olvide.','Hasta el próximo año.'],lore:['Las flores naranjas marcan el camino para que los que queremos nos encuentren.','Respirar recordando a alguien es una forma de visitarlo.','El papel picado baila aunque no haya viento.'],ask:'¿A quién recuerdas tú?'},
+ lan:{open:['Feliz año nuevo, viajero.','Bienvenido, trae suerte.','Hola, ¿listo para soltar?'],close:['Suelta lo viejo.','Que el farol te ilumine.','Un año nuevo cabe en una respiración.'],lore:['Cada respiración larga suelta un poquito del año viejo.','Mi farol rojo guarda deseos de muchos viajeros.','Los botones de nudo se amarran una vez y aguantan años.'],ask:'¿Qué significa tu farol?'}};
+function mindOf(pid){if(!S.mind)S.mind={};return S.mind[pid]||(S.mind[pid]={aff:0,talks:0,last:0,said:[],tools:S.tools.length,hut:S.hut.lvl,asked:[]})}
+function pick(arr,M){const fresh=arr.filter(x=>!M.said.includes(x));const r=(fresh.length?fresh:arr)[Math.floor(Math.random()*(fresh.length||arr.length))];M.said.push(r);if(M.said.length>14)M.said.shift();return r}
+function foodHint(){const I=inv();if(I.carne+I.pescado+I.bayas>0)return 'Traes '+(I.carne?'carne':I.pescado?'pescado':'bayas')+' en la mochila. Cómetelo, anda.';return S.tools.includes('cana')?'En el estanque del norte pican bien a esta hora.':'Las bayas rojas no necesitan herramienta. Empieza por ahí.'}
+function mindLine(pid,intent){const P=MIND[pid]||MIND.brisa,M=mindOf(pid),V=S.surv,I=inv(),now=Date.now(),c=curQuest(),name=S.name,friend=M.aff>=4;let parts=[],act=null;
+ const H=new Date().getHours(),sal=H<12?'Buenos días':H<19?'Buenas tardes':'Buenas noches';
+ if(!intent){// saludo: elige lo más útil según el estado (IA de utilidad)
+  const gap=M.last?(now-M.last)/36e5:0;
+  parts.push(M.talks===0?(pid==='self'?'Oye, '+name+'… gracias por llevarme contigo.':pick(P.open,M)+' Creo que no nos conocíamos. Yo soy '+pName(pid)+'.'):gap>24?pick(P.open,M)+' Hace '+Math.round(gap/24)+' días que no venías. Te extrañé'+(friend?', amigo':'')+'.':gap<.2?'¿Otra vez por aquí? Me da gusto.':sal+', '+name+'. '+pick(P.open,M));
+  const sc=[[V.comida<30?9:0,'hambre'],[V.salud<40?8:0,'salud'],[isNight()?6:0,'noche'],[(S.tools.length>M.tools||S.hut.lvl>M.hut)?7:0,'logro'],[(S.needs.calma+S.needs.alegria)/2<40?5:0,'animo'],[2+Math.random()*2,'charla']].sort((a,b)=>b[0]-a[0]);intent=sc[0][1]}
+ const say1={
+  hambre:()=>{if(friend&&V.comida<30&&M.gift!==dayKey(new Date())){M.gift=dayKey(new Date());I.bayas+=3;act='gift';return 'Se te oye la panza desde aquí. Toma, te regalo tres bayas.'}return 'Te noto con hambre. '+foodHint()},
+  salud:()=>'Estás pálido. Un rato en tu cabaña, junto al fuego, te haría bien.',
+  noche:()=>pid==='farolin'?'Ya es de noche. Si ves sombras, respira hondo: no aguantan la calma.':'Ya cayó la noche. No te alejes mucho de tu cabaña.',
+  logro:()=>{const t=S.tools.length>M.tools?'ya tienes '+TOOLS[S.tools[S.tools.length-1]].l.toLowerCase():'tu cabaña ya va en la etapa '+S.hut.lvl;return 'Me contaron que '+t+'. ¡Bien hecho!'},
+  animo:()=>{act='breath';return 'Te veo apagado. ¿Respiramos un momento? No tiene que ser perfecto.'},
+  charla:()=>{const W=curW();return pick([W.name+' está en calma hoy. Se siente en el aire.','¿Viste que las gotas brillan más cuando caminas despacio?',pick(P.lore,M)],M)},
+  mision:()=>c?'Lo que sigue para ti: '+c.m.t.toLowerCase()+'. '+((HOW[c.m.k]||[''])[0]?(HOW[c.m.k][0]+'.'):''):'Ya terminaste el viaje. Lee el último capítulo de la historia.',
+  comida:()=>foodHint(),
+  lore:()=>pick(P.lore,M),
+  ayuda:()=>{if(V.comida<50&&M.gift!==dayKey(new Date())&&M.aff>=2){M.gift=dayKey(new Date());I.bayas+=3;act='gift';return 'Claro. Llévate estas bayas, y no me des las gracias.'}const need=Object.entries(TOOLS).find(([k])=>!S.tools.includes(k));return need?'Si yo fuera tú, conseguiría '+need[1].l.toLowerCase()+'. '+need[1].d+'.':'Ya tienes de todo. Ahora toca disfrutar.'},
+  respirar:()=>{act='breath';return 'Inhala contando cuatro… suelta contando seis. Otra vez, conmigo.'}};
+ parts.push((say1[intent]||say1.charla)());if(Math.random()<.45||intent==='lore')parts.push(pick(P.close,M));
+ M.talks++;M.last=now;M.aff=Math.min(10,M.aff+1);M.tools=S.tools.length;M.hut=S.hut.lvl;if(intent!=='hambre'&&intent!=='salud')M.asked.push(intent);
+ // opciones del jugador según contexto
+ const O=[];if(V.comida<40)O.push(['comida','¿Dónde consigo comida?']);if(c&&!O.length)O.push(['mision','¿Qué hago ahora?']);
+ O.push(['lore',P.ask]);if((S.needs.calma+S.needs.alegria)/2<55&&intent!=='respirar')O.push(['respirar','¿Respiramos juntos?']);else O.push(['ayuda','¿Me das un consejo?']);
+ const O2=O.filter(x=>x[0]!==intent);if(O2.length<3&&intent!=='lore'&&!O2.some(x=>x[0]==='lore'))O2.push(['lore',P.ask]);if(O2.length<3&&!O2.some(x=>x[0]==='mision')&&intent!=='mision')O2.push(['mision','¿Qué hago ahora?']);
+ return {line:parts.join(' '),opts:O2.slice(0,3),act}}
+async function aiStart(pid){dlg={pid,who:pid==='self'?S.name+' · tu muñeco':pid==='ceiba'?'Ceiba · carpintera':pName(pid)+' · '+(PERS[pid]?PERS[pid].r.replace(/^(el|la|una|un) /,''):''),whoN:pName(pid),hist:[],t:'',n:0,o:[],ai:true};walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;aiTurn(null)}
+function aiTurn(intent){const D=dlg;if(!D)return;D.think=true;drawDlg();if(npc&&D.pid==='ceiba')npc.say='';
+ setTimeout(()=>{if(dlg!==D)return;const r=mindLine(D.pid,intent);D.think=false;
+  const o=r.opts.map(([k,l])=>['ai:'+k,esc(l)]);
+  if(r.act==='gift'){if(npc&&D.pid==='ceiba')npc.fly={t:0,txt:'+3 bayas'};say('+3 bayas','Regalo de '+pName(D.pid),3)}
+  if(r.act==='breath')o.unshift(['act:breath','Respirar juntos ahora']);
+  if(D.pid==='ceiba'){o.push(['herr','Fabrícame algo']);o.push(['disenos','Ver planos'])}
+  o.push(['bye','Adiós']);D.t=r.line;D.n=0;D.o=o;save();drawDlg()},450+Math.random()*350)}
 function aiChoose(k){const D=dlg;if(!D)return;
  if(k==='bye'){const p=D.pid;closeDlg();if(p==='ceiba')say2('¡Cuídate!',2);return}
  if(k==='act:breath'){closeDlg();startGame('breath');return}
  if(k==='act:mis'){closeDlg();openTab('misiones');return}
- const i=+k.split(':')[1],txt=(D.opts||[])[i]||'';D.hist.push(['Jugador',txt]);aiTurn(txt)}
+ aiTurn(k.split(':')[1])}
 /* personajes del mapa con rutina propia */
 let NPCS={},npcNear=null;const NPCP={k:'npc'};
 function npcMapStep(dt,ts){const g=document.getElementById('mnpcs');if(!g)return;if(S.visiting>=0){g.innerHTML='';npcNear=null;return}let h='',best=null,bd=70;const night=isNight();
@@ -1662,7 +1691,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.11-a3da2d';
+const VERSION='2026.12.11-615d82';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
