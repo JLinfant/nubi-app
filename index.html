@@ -820,12 +820,12 @@ function render(){
   const I=S.inv;h+='<h3>Materiales</h3><div class="row"><span>Madera <b>'+I.madera+'</b> · Piedra <b>'+I.piedra+'</b> · Cuarzo <b>'+I.cuarzo+'</b></span><span class="tag">'+(S.tools.length?S.tools.map(t=>TOOLS[t].l).join(', '):'Sin herramientas')+'</span></div>';
   h+='<h3>Construcción · etapa '+H.lvl+' de '+HUTSTEP.length+'</h3>'+(nx?'<div class="mis"><span>'+(H.style==='moderna'?nx.lm:nx.l)+(nx.tool?' <small>· necesita '+TOOLS[nx.tool].l.toLowerCase()+'</small>':'')+'</span><button class="go" id="hBuild"'+(canPay(nx.need)&&(!nx.tool||S.tools.includes(nx.tool))?'':' disabled')+' style="min-height:36px">Construir</button><span style="grid-column:1/-1">'+needTxt(nx.need)+(nx.tool?' <span class="tag'+(S.tools.includes(nx.tool)?' ok':'')+'">'+TOOLS[nx.tool].l+'</span>':'')+'</span></div>':'<p class="empty">Tu casa está terminada.</p>');
   h+='<h3>Taller</h3>'+Object.entries(TOOLS).map(([k,t])=>'<div class="mis"><span>'+t.l+'<small style="display:block">'+t.d+'</small></span>'+(S.tools.includes(k)?'<span class="tag ok">Hecho</span>':'<button class="go" data-tl="'+k+'"'+(canPay(t.need)?'':' disabled')+' style="min-height:36px">Fabricar</button>')+'<span style="grid-column:1/-1">'+(S.tools.includes(k)?'':needTxt(t.need))+'</span></div>').join('');
-  h+='<h3>Diseño</h3><div class="chips" id="hS">'+[['rustica','Cabaña rústica'],['moderna','Casa moderna']].map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+((H.style||'rustica')===k)+'">'+l+'</button>').join('')+'</div><p class="empty" style="font-size:13px">Puedes cambiarlo cuando quieras; conservas tu avance.</p>';
+  h+='<h3>Diseño</h3><div class="chips" id="hS">'+[['rustica','Cabaña rústica'],['moderna','Cabaña en A']].map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+((H.style||'rustica')===k)+'">'+l+'</button>').join('')+'</div><p class="empty" style="font-size:13px">Puedes cambiarlo cuando quieras; conservas tu avance.</p>';
   if(H.lvl>=2){
    h+='<h3>Paredes</h3><div class="chips" id="hW">'+Object.entries(HWALL).map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(H.wall===k)+'">'+l+'</button>').join('')+'</div>';
    h+='<h3>Color de puerta y telas</h3><div class="chips" id="hC">'+HCOL.map((c,i)=>'<button class="sw" data-v="'+c+'" aria-label="Color '+(i+1)+'" aria-pressed="'+(H.col===c)+'" style="background:'+c+'"></button>').join('')+'</div>';
   }
-  if(H.lvl>=3&&H.style!=='moderna')h+='<h3>Techo</h3><div class="chips" id="hR">'+Object.entries(HROOF).map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(H.roof===k)+'">'+l+'</button>').join('')+'</div>';
+  if(H.lvl>=3)h+='<h3>Techo</h3><div class="chips" id="hR">'+Object.entries(HROOF).map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(H.roof===k)+'">'+l+'</button>').join('')+'</div>';
   if(H.lvl>=1)h+='<h3>Decoraciones</h3>'+Object.entries(HDECO).map(([k,d])=>{const own=H.own.includes(k),on=H.deco.includes(k);return '<div class="row"><span>'+d.l+'</span>'+(own?'<button data-hp="'+k+'" style="border:1px solid var(--line)">'+(on?'Quitar':'Poner')+'</button>':'<button class="go" data-hb="'+k+'"'+(S.drops<d.c?' disabled':'')+'>Comprar · '+d.c+'</button>')+'</div>'}).join('');
   if(H.lvl>=2)h+='<h3>Protección para la noche</h3>'+Object.entries(HPROT).map(([k,d])=>{const own=H.prot.includes(k);return '<div class="row"><span style="flex:1 1 200px">'+d.l+'<small style="display:block;color:var(--mut);font-size:14px">'+d.d+'</small></span>'+(own?'<span class="tag ok">Listo</span>':'<button class="go" data-hd="'+k+'"'+(S.drops<d.c?' disabled':'')+'>Poner · '+d.c+'</button>')+'</div>'}).join('');
   h+='<h3>La noche</h3><p class="empty">De 8 de la noche a 6 de la mañana algo se mueve entre los parches: el lobo de trapo, el Descosedor (que corta hilos y se lleva gotas) y las sombras huecas. Si te alcanzan, '+esc(S.name)+' pierde calma o pierdes 2 gotas que vuelven al amanecer. Refúgiate en tu choza o respira cerca de ellos para deshacerlos en polillas de luz.</p><div class="row"><span>'+(isNight()?'Ahora es de noche':'Ahora es de día')+'</span><button id="hNight" style="border:1px solid var(--line)">'+(S.night?'Volver al horario real':'Simular la noche')+'</button></div>';
@@ -970,12 +970,12 @@ function workStep(dt){if(!work)return false;work.t-=dt;
 
 /* ---------- choza ---------- */
 const HUTSTEP=[
- {lm:'Losa de concreto y estructura de acero',l:'Cimientos de piedra y piso de troncos',need:{piedra:6,madera:4}},
- {lm:'Planta baja de vidrio y madera',l:'Levantar los muros',need:{madera:8,piedra:4},tool:'martillo'},
- {lm:'Cubierta inclinada y chimenea de acero',l:'Techo a dos aguas y chimenea',need:{madera:8,cuarzo:2},tool:'martillo'},
- {lm:'Volumen en voladizo con ventana corrida',l:'Segundo piso con balcón',need:{madera:12,piedra:6,cuarzo:2},tool:'martillo'},
- {lm:'Ala de concreto con techo verde',l:'Ala de piedra con arcos y vitral',need:{piedra:14,cuarzo:4},tool:'cincel'},
- {lm:'Torre mirador con celosías',l:'Torre mirador con cúpula',need:{madera:10,piedra:10,cuarzo:6},tool:'cincel'}];
+ {lm:'Base de piedra y marco en A',l:'Cimientos de piedra y piso de troncos',need:{piedra:6,madera:4}},
+ {lm:'Fachada de tablones y puerta',l:'Levantar los muros',need:{madera:8,piedra:4},tool:'martillo'},
+ {lm:'Gran techo en A, ventanal y chimenea de piedra',l:'Techo a dos aguas y chimenea',need:{madera:8,cuarzo:2},tool:'martillo'},
+ {lm:'Tapanco con balcón',l:'Segundo piso con balcón',need:{madera:12,piedra:6,cuarzo:2},tool:'martillo'},
+ {lm:'Ala de troncos con leñero',l:'Ala de piedra con arcos y vitral',need:{piedra:14,cuarzo:4},tool:'cincel'},
+ {lm:'Torre mirador de troncos',l:'Torre mirador con cúpula',need:{madera:10,piedra:10,cuarzo:6},tool:'cincel'}];
 const HWALL={madera:'Madera',tela:'Tela con parches',piedra:'Piedra'};
 const HROOF={paja:'Paja',rayas:'Tela a rayas',tejas:'Tejas'};
 const HCOL=['#c9604a','#5b6b8c','#4f6f73','#b5823c','#8a7a68','#a995d8'];
@@ -1008,28 +1008,39 @@ function hutSvg(h,mine){
  return s+'</g>'+hutDeco(D,c)+hutProt(h);
 }
 function hutModern(h,mine){
- const O='#2b2622',f=(c,w)=>'fill="'+c+'" stroke="'+O+'" stroke-width="'+(w||1.8)+'" stroke-linejoin="round"',c=h.col,L=h.lvl,G=W_GLOW();
- const sl=h.wall==='piedra'?'#a39e94':h.wall==='tela'?mix(c,'#3d3631',.35):'#8a6448',sd=mix(sl,'#000000',.28),glass='#56666a';
- const slats=(x,y,w,hh,col)=>{let o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" '+f(col)+'/>';for(let i=x+5;i<x+w-1;i+=5)o+='<path d="M'+i+' '+(y+1)+'V'+(y+hh-1)+'" stroke="'+mix(col,'#000000',.3)+'" stroke-width="1.2"/>';return o};
- const glz=(x,y,w,hh,lit,div)=>{let o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" '+f(lit?G:glass)+'/>';if(!lit)o+='<path d="M'+(x+4)+' '+(y+hh-6)+'L'+(x+w*.45)+' '+(y+6)+'" stroke="#c9d4d4" stroke-width="2" opacity=".35"/>';for(let i=1;i<(div||1);i++)o+='<path d="M'+(x+w*i/div)+' '+y+'v'+hh+'" stroke="'+O+'" stroke-width="1.6"/>';return o};
- let s='<ellipse rx="'+(L>=5?170:110)+'" ry="18" fill="#120d0a" opacity=".2"/>';
- // ala (5): concreto con techo verde y ventanas rasgadas, unida por pasillo de vidrio
- if(L>=5){s+='<rect x="-176" y="-74" width="86" height="74" '+f('#b3ada2')+'/><path d="M-176 -50h86M-176 -26h86" stroke="#8f897f" stroke-width=".8" opacity=".6"/>';[-166,-146,-126].forEach(x=>s+=glz(x,-62,10,50,true,1));s+='<rect x="-110" y="-62" width="14" height="50" '+f(sl)+'/><rect x="-182" y="-82" width="98" height="8" '+f('#5a5650')+'/><path d="M-180 -82q6 -9 12 0q6 -10 12 0q6 -8 12 0q6 -10 12 0q6 -9 12 0q6 -10 12 0q6 -8 12 0q6 -9 10 0" '+f('#6f7d58',1.4)+'/>'+glz(-90,-52,12,52,false,1)+'<rect x="-92" y="-56" width="16" height="4" fill="'+O+'"/>'}
- // torre (6): celosías verticales y linterna de vidrio
- if(L>=6){s+='<ellipse cx="140" rx="36" ry="8" fill="#120d0a" opacity=".2"/><rect x="118" y="-250" width="44" height="250" '+f('#b3ada2')+'/>';for(let x=122;x<160;x+=6)s+='<rect x="'+x+'" y="-236" width="3" height="190" fill="'+sd+'"/>';s+=glz(122,-286,36,36,true,3)+'<rect x="106" y="-296" width="68" height="10" '+f('#3d3631')+'/><rect x="116" y="-250" width="48" height="6" '+f('#5a5650')+'/>'+glz(130,-36,20,36,false,1)}
- // losa y estructura (1)
- s+='<rect x="-96" y="-12" width="200" height="12" '+f('#b9b4aa')+'/><path d="M-60 -12v12M-20 -12v12M20 -12v12M60 -12v12" stroke="#8f897f" stroke-width=".8"/><rect x="-120" y="-6" width="24" height="6" '+f('#a5774d',1.2)+'/><path d="M-96 0h-30" stroke="'+O+'" stroke-width="1"/>';
- if(L===1)return s+'<path d="M-84 -12V-98M76 -12V-98M-84 -98H76M-4 -12V-98" stroke="'+O+'" stroke-width="6"/><path d="M-84 -12V-98M76 -12V-98M-84 -98H76M-4 -12V-98" stroke="#7d8378" stroke-width="3"/>'+hutProt(h);
- // planta baja (2)
- s+=slats(-84,-98,58,86,sl)+glz(-26,-98,62,86,true,3)+'<rect x="36" y="-98" width="40" height="86" '+f('#3d3631')+'/><rect x="42" y="-86" width="28" height="74" '+f(c)+'/><path d="M46 -52h4" stroke="#e2b23a" stroke-width="2.4" stroke-linecap="round"/><rect x="-88" y="-102" width="168" height="6" '+f('#3d3631')+'/>';
- s+='<path d="M80 -12h22v-6h-22zM86 -18h16v-6h-16z" '+f('#b9b4aa',1.2)+'/>';
- if(L===2)return s+'<g transform="translate(40 0)">'+hutDeco(h.deco||[],c)+'</g>'+hutProt(h);
- if(L===3){s+='<path d="M-100 -102L96 -126V-118L-100 -96Z" '+f('#2f2b27')+'/><rect x="-66" y="-150" width="9" height="40" '+f('#5a5650')+'/><rect x="-68" y="-154" width="13" height="5" '+f('#3d3631')+'/>'+(reduce?'':'<circle cx="-60" cy="-164" r="6" fill="#efe9df" opacity=".6"/><circle cx="-54" cy="-178" r="8" fill="#efe9df" opacity=".45"/>');return s+'<g transform="translate(40 0)">'+hutDeco(h.deco||[],c)+'</g>'+hutProt(h)}
- // voladizo (4)
- s+='<rect x="-98" y="-106" width="216" height="6" '+f('#b9b4aa')+'/><path d="M-96 -106v-22M-60 -106v-22" stroke="'+O+'" stroke-width="1.2"/><rect x="-96" y="-130" width="56" height="24" fill="#c9d4d4" opacity=".28" stroke="'+O+'" stroke-width="1.4"/><path d="M-96 -130h56" stroke="'+O+'" stroke-width="2.4"/>';
- s+=slats(-40,-184,158,78,'#3d3631')+glz(-30,-166,128,26,true,6)+'<rect x="-46" y="-192" width="170" height="8" '+f('#2f2b27')+'/><path d="M112 -100V-12" stroke="'+O+'" stroke-width="4"/><path d="M112 -100V-12" stroke="#7d8378" stroke-width="2"/>';
- s+='<rect x="-30" y="-214" width="9" height="24" '+f('#5a5650')+'/>'+(reduce?'':'<circle cx="-25" cy="-224" r="6" fill="#efe9df" opacity=".55"/>');
- return s+'<g transform="translate(40 0)">'+hutDeco(h.deco||[],c)+'</g>'+hutProt(h);
+ const O='#2e241d',f=(c,w)=>'fill="'+c+'" stroke="'+O+'" stroke-width="'+(w||1.8)+'" stroke-linejoin="round"',c=h.col,L=h.lvl,G=W_GLOW();
+ const T=h.wall==='piedra'?'#8d8478':h.wall==='tela'?mix(c,'#9a6b43',.55):'#9a6b43',TD=mix(T,'#000000',.32),RF=h.roof==='paja'?'#7c5f3e':h.roof==='rayas'?mix(c,'#2e2a26',.45):'#3a3430',RD=mix(RF,'#000000',.3);
+ const stones=(x,y,w,hh)=>{let o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" '+f('#9d978b')+'/>';for(let yy=y+2,r=0;yy<y+hh-2;yy+=8,r++)for(let xx=x+2+(r%2)*5;xx<x+w-4;xx+=11)o+='<rect x="'+xx+'" y="'+yy+'" width="'+Math.min(9,x+w-2-xx)+'" height="6" rx="2" fill="#b8b2a6" stroke="'+O+'" stroke-width=".6"/>';return o};
+ const logs=(x,y,w,hh)=>{let o='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" '+f(T)+'/>';for(let yy=y+7;yy<y+hh;yy+=7)o+='<path d="M'+x+' '+yy+'h'+w+'" stroke="'+TD+'" stroke-width="1.3"/>';for(let yy=y+3.5;yy<y+hh;yy+=7)o+='<circle cx="'+(x-2)+'" cy="'+yy+'" r="3.3" fill="'+mix(T,'#e8d2a8',.4)+'" stroke="'+O+'" stroke-width=".8"/>';return o};
+ let s='<ellipse rx="'+(L>=5?175:125)+'" ry="18" fill="#120d0a" opacity=".2"/>';
+ // torre mirador de troncos (6)
+ if(L>=6){s+=stones(104,-16,64,16);s+='<path d="M112 -16L118 -206M160 -16L154 -206M114 -40L158 -110M158 -40L114 -110M116 -120L156 -190M156 -120L116 -190" stroke="'+O+'" stroke-width="7" stroke-linecap="round"/><path d="M112 -16L118 -206M160 -16L154 -206M114 -40L158 -110M158 -40L114 -110M116 -120L156 -190M156 -120L116 -190" stroke="'+T+'" stroke-width="4" stroke-linecap="round"/>';
+  s+=logs(110,-252,52,46)+'<rect x="118" y="-244" width="36" height="24" '+f(G)+'/><path d="M130 -244v24M142 -244v24" stroke="'+O+'" stroke-width="1.4"/><rect x="102" y="-210" width="68" height="6" '+f(TD)+'/><path d="M98 -252L136 -306L174 -252Z" '+f(RF)+'/><path d="M110 -262L136 -298M162 -262L136 -298" stroke="'+RD+'" stroke-width="1.2"/><path d="M136 -306v-14" stroke="'+O+'" stroke-width="2"/><path d="M136 -320l12 4l-12 4z" fill="#c9604a" stroke="'+O+'" stroke-width="1"/>'}
+ // ala de troncos con leñero (5)
+ if(L>=5){s+=stones(-176,-12,96,12)+logs(-168,-74,84,62)+'<rect x="-156" y="-58" width="20" height="20" '+f(G)+'/><path d="M-146 -58v20M-156 -48h20" stroke="'+O+'" stroke-width="1.3"/><rect x="-124" y="-58" width="20" height="20" '+f(G)+'/><path d="M-114 -58v20M-124 -48h20" stroke="'+O+'" stroke-width="1.3"/><path d="M-184 -66L-80 -104V-92L-184 -56Z" '+f(RF)+'/>';
+  for(let k=0;k<3;k++)for(let m=0;m<4-k%2;m++)s+='<circle cx="'+(-176+m*9+(k%2)*4.5)+'" cy="'+(-18-k*8)+'" r="4.2" fill="#c8a272" stroke="'+O+'" stroke-width="1"/>'}
+ // base de piedra y terraza (1)
+ s+=stones(-108,-14,216,14)+'<rect x="-130" y="-6" width="260" height="6" '+f(mix(T,'#000000',.15),1.2)+'/>';
+ const R0='<path d="M-112 -4L0 -224L112 -4" fill="none" stroke="'+O+'" stroke-width="9" stroke-linejoin="round"/><path d="M-112 -4L0 -224L112 -4" fill="none" stroke="'+T+'" stroke-width="5.5" stroke-linejoin="round"/>';
+ if(L===1)return s+R0+'<path d="M-60 -14L0 -132L60 -14M-80 -54H80" stroke="'+O+'" stroke-width="2" fill="none" stroke-dasharray="5 4"/>'+hutProt(h);
+ // chimenea de piedra (detrás del techo)
+ if(L>=3)s+=stones(52,-168,24,156)+'<rect x="48" y="-174" width="32" height="8" '+f('#7d776c')+'/>'+(reduce?'':'<circle cx="64" cy="-186" r="7" fill="#efe9df" opacity=".6"/><circle cx="72" cy="-202" r="9" fill="#efe9df" opacity=".42"/>');
+ // fachada (2): tablones, puerta y ventanas
+ let gf='<path d="M-92 -14L0 -196L92 -14Z" '+f(T)+'/>';for(let x=-84;x<92;x+=8){const top=-196+Math.abs(x)*1.98;gf+='<path d="M'+x+' -15V'+Math.max(top,-195).toFixed(0)+'" stroke="'+TD+'" stroke-width="1.1"/>'}
+ s+=gf+'<rect x="-16" y="-80" width="32" height="66" '+f(c)+'/><path d="M-16 -80h32M0 -80v66" stroke="'+O+'" stroke-width="1.2"/><circle cx="9" cy="-46" r="2" fill="#e2b23a"/><rect x="-20" y="-84" width="40" height="6" '+f(TD)+'/>';
+ [-56,34].forEach(x=>s+='<rect x="'+x+'" y="-62" width="22" height="26" '+f(G)+'/><path d="M'+(x+11)+' -62v26M'+x+' -49h22" stroke="'+O+'" stroke-width="1.3"/>');
+ if(L===2)return s+R0+'<path d="M-50 -96L0 -186L50 -96Z" fill="#3a2f27" stroke="'+O+'" stroke-width="1.6"/>'+'<g transform="translate(0 0)">'+hutDeco(h.deco||[],c)+'</g>'+hutProt(h);
+ // gran ventanal en A
+ s+='<path d="M-50 -96L0 -186L50 -96Z" '+f(G)+'/><path d="M-25 -96V-141M0 -96V-186M25 -96V-141M-50 -96H50M-37 -120H37M-14 -160H14" stroke="'+O+'" stroke-width="1.6"/>';
+ // techo en A con alero y tejas
+ s+='<path d="M-120 0L0 -236L120 0H100L0 -206L-100 0Z" '+f(RF)+'/>';for(let k=1;k<6;k++){const t=k/6;s+='<path d="M'+(-120+t*120).toFixed(0)+' '+(-236*t).toFixed(0)+'L'+(-100+t*100).toFixed(0)+' '+(-206*t).toFixed(0)+'M'+(120-t*120).toFixed(0)+' '+(-236*t).toFixed(0)+'L'+(100-t*100).toFixed(0)+' '+(-206*t).toFixed(0)+'" stroke="'+RD+'" stroke-width="1.4"/>'}
+ s+='<path d="M-120 0L0 -236L120 0" fill="none" stroke="'+mix(RF,'#ffffff',.18)+'" stroke-width="1.4" opacity=".6"/>';
+ if(L===3)return s+hutDeco(h.deco||[],c)+hutProt(h);
+ // tapanco con balcón y terraza (4)
+ s+='<rect x="-62" y="-96" width="124" height="7" '+f(TD)+'/>';for(let x=-58;x<=58;x+=9.6)s+='<path d="M'+x.toFixed(1)+' -96V-114" stroke="'+O+'" stroke-width="2.6"/><path d="M'+x.toFixed(1)+' -96V-114" stroke="'+T+'" stroke-width="1.2"/>';
+ s+='<rect x="-64" y="-118" width="128" height="5" '+f(T)+'/><path d="M-56 -89L-70 -60M56 -89L70 -60" stroke="'+O+'" stroke-width="3.4"/><path d="M-56 -89L-70 -60M56 -89L70 -60" stroke="'+T+'" stroke-width="1.6"/>';
+ s+='<path d="M-24 0h48l4 10h-56z" '+f(mix(T,'#000000',.15),1.2)+'/>';
+ return s+hutDeco(h.deco||[],c)+hutProt(h);
 }
 function hutProt(h){const P=h.prot||[],O='#3b302a';let s='';
  if(P.includes('candado'))s+='<rect x="-5" y="-26" width="10" height="9" rx="2" fill="#e2b23a" stroke="'+O+'"/><path d="M-3 -26v-4a3 3 0 0 1 6 0v4" stroke="'+O+'" fill="none" stroke-width="1.5"/>';
@@ -1328,7 +1339,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.11-00f6c8';
+const VERSION='2026.12.11-8e14e0';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
