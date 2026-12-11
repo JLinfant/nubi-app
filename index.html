@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#141312">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Nubi">
+<meta name="apple-mobile-web-app-title" content="Hilvana">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>Nubi</title>
+<title>Hilvana</title>
 <style>
 :root{color-scheme:dark;--bg:#141312;--ink:#e6dfd3;--mut:#8f877b;--card:#1d1b19;--line:#2e2a26;--acc:#c98a5a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -179,7 +179,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <div class="band">
 <header>
 <div>
-<h1>Nubi</h1>
+<h1>Hilvana</h1>
 <p>Prototipo · 12+ · un viaje onírico por una colcha de seis mundos cosidos.</p>
 </div>
 <div class="seg" role="group" aria-label="Vista">
@@ -213,7 +213,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <rect x="-60" y="-60" width="420" height="620" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply" pointer-events="none"/>
 <g id="game"></g>
 </svg>
-<div id="hud"><span id="hName">Nubi</span><span id="clock">--:--</span><span id="drops">0 gotas</span></div>
+<div id="hud"><span id="hName">Brisa</span><span id="clock">--:--</span><span id="drops">0 gotas</span></div>
 <p id="msg"><span id="mTxt">Hola</span><span id="sub"></span></p>
 <button id="quit">Salir</button><button id="mode">Ver de cerca</button>
 <button id="goL" class="walk" aria-label="Caminar a la izquierda">‹</button><button id="goR" class="walk" aria-label="Caminar a la derecha">›</button><button id="act" class="go"></button>
@@ -1080,11 +1080,11 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 }
 </script>
 <script>
-/* ===== Capa de app de pruebas de Nubi (PWA) =====
+/* ===== Capa de app de pruebas de Hilvana (PWA) =====
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.11-043f07';
+const VERSION='2026.12.11-c1d57c';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
@@ -1094,9 +1094,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const FACES=[['1','Muy mal'],['2','Mal'],['3','Normal'],['4','Bien'],['5','Muy bien']];
 const AGES=['12 años','13 a 17 años','18 años o más'];
 const SURVEY=[
- {id:'relaja',t:'¿Nubi te ayudó a relajarte?',type:'faces'},
+ {id:'relaja',t:'¿Hilvana te ayudó a relajarte?',type:'faces'},
  {id:'facil',t:'¿Fue fácil entender qué hacer?',type:'faces'},
- {id:'gusta',t:'¿Qué tanto te gusta el estilo y el mundo de Nubi?',type:'faces'},
+ {id:'gusta',t:'¿Qué tanto te gusta el estilo y el mundo de Hilvana?',type:'faces'},
  {id:'serio',t:'¿Cómo te pareció el tono?',type:'opts',o:['Muy infantil','Adecuado','Demasiado oscuro']},
  {id:'recomienda',t:'¿Se lo recomendarías a un amigo?',type:'opts',o:['Sí','Tal vez','No']},
  {id:'favorito',t:'¿Qué fue lo que más te gustó?',type:'opts',o:['Respirar','Minijuegos','Caminar por los mundos','Cuidar a mi compañero','Amigos y visitas','Otra cosa']},
@@ -1113,7 +1113,7 @@ function toast(t){const el=$('toastA');el.textContent=t;el.classList.add('on');c
 
 /* ---------- barra superior y contenedores ---------- */
 const top=document.createElement('div');top.id='topbar';
-top.innerHTML='<b>Nubi</b><button id="aTest" aria-label="Pruebas: tu código, encuesta y resultados">Pruebas<span class="dot" id="aDot" hidden></span></button>';
+top.innerHTML='<b>Hilvana</b><button id="aTest" aria-label="Pruebas: tu código, encuesta y resultados">Pruebas<span class="dot" id="aDot" hidden></span></button>';
 document.querySelector('main').parentElement.before(top);
 const sheet=document.createElement('div');sheet.className='sheet';sheet.id='aSheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
 sheet.innerHTML='<div id="aBox"></div>';document.body.append(sheet);
@@ -1129,16 +1129,16 @@ const facesHtml=(name,val)=>'<div class="faces" data-q="'+name+'">'+FACES.map((f
 /* ---------- bienvenida (primera vez) ---------- */
 function welcome(){
  let age=T.age;
- const html=()=>'<h2>Bienvenido a la prueba de Nubi</h2><p>Un muñeco de tela cosido a mano te espera en un mundo extraño y silencioso. Te acompaña a respirar y a bajar el ritmo unos minutos al día. Esta es una versión de prueba.</p>'+
+ const html=()=>'<h2>Bienvenido a la prueba de Hilvana</h2><p>Un muñeco de tela cosido a mano te espera en un mundo extraño y silencioso. Te acompaña a respirar y a bajar el ritmo unos minutos al día. Esta es una versión de prueba.</p>'+
   '<h3>¿Cuántos años tienes?</h3><div class="opts">'+AGES.map((a,i)=>'<button data-v="'+i+'" aria-pressed="'+(age==i)+'">'+a+'</button>').join('')+'</div>'+
   '<div id="aKid"></div>'+
-  '<p style="margin-top:16px">No te pedimos tu nombre, correo ni ubicación. Lo que haces en Nubi se queda en este teléfono. Al final te pediremos que compartas un resumen anónimo con quien te invitó.</p>'+
-  '<label class="chk"><input type="checkbox" id="aOk"> <span id="aOkT">Acepto probar Nubi y compartir mi resumen anónimo.</span></label>'+
+  '<p style="margin-top:16px">No te pedimos tu nombre, correo ni ubicación. Lo que haces en Hilvana se queda en este teléfono. Al final te pediremos que compartas un resumen anónimo con quien te invitó.</p>'+
+  '<label class="chk"><input type="checkbox" id="aOk"> <span id="aOkT">Acepto probar Hilvana y compartir mi resumen anónimo.</span></label>'+
   '<div class="acts"><button class="go" id="aGo" disabled>Empezar</button></div>';
  open(html(),box=>{
   const upd=()=>{$('aGo').disabled=!(age!=null&&$('aOk').checked);
    $('aKid').innerHTML=age==0||age==1?'<p style="color:var(--ink)">Como eres menor de edad, pide a tu mamá, papá o tutor que lea esto contigo y marque la casilla.</p>':'';
-   $('aOkT').textContent=age==0||age==1?'Soy la madre, el padre o el tutor y acepto que mi hijo o hija pruebe Nubi y comparta su resumen anónimo.':'Acepto probar Nubi y compartir mi resumen anónimo.'};
+   $('aOkT').textContent=age==0||age==1?'Soy la madre, el padre o el tutor y acepto que mi hijo o hija pruebe Hilvana y comparta su resumen anónimo.':'Acepto probar Hilvana y compartir mi resumen anónimo.'};
   pick(box,'.opts button',v=>{age=Number(v);upd()});$('aOk').onchange=upd;upd();
   $('aGo').onclick=()=>{T.age=age;T.consent=true;T.start=T.start||new Date().toISOString();save();close();setTimeout(installTip,400)};
  },false);
@@ -1147,15 +1147,15 @@ function welcome(){
 /* ---------- instalar en pantalla de inicio ---------- */
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-addEventListener('appinstalled',()=>{T.installed=true;save();toast('Nubi ya está en tu pantalla de inicio')});
+addEventListener('appinstalled',()=>{T.installed=true;save();toast('Hilvana ya está en tu pantalla de inicio')});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function installTip(force){
  if(standalone()){T.installed=true;save();if(force)toast('Ya la tienes instalada');return}
  const how=isIOS?'<p>En iPhone abre esta página en Safari, toca el botón Compartir (el cuadrito con flecha) y luego <b>Agregar a pantalla de inicio</b>.</p>'
-  :deferred?'<p>Toca el botón y Nubi quedará como app en tu teléfono, aunque no tengas internet.</p>'
+  :deferred?'<p>Toca el botón y Hilvana quedará como app en tu teléfono, aunque no tengas internet.</p>'
   :'<p>En Android abre el menú de Chrome (los tres puntos) y toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</p>';
- open('<h2>Ponla en tu pantalla de inicio</h2>'+how+'<div class="acts">'+(deferred&&!isIOS?'<button class="go" id="aIns">Instalar Nubi</button>':'')+'<button id="aLater">Ahora no</button></div>',()=>{
+ open('<h2>Ponla en tu pantalla de inicio</h2>'+how+'<div class="acts">'+(deferred&&!isIOS?'<button class="go" id="aIns">Instalar Hilvana</button>':'')+'<button id="aLater">Ahora no</button></div>',()=>{
   $('aLater').onclick=close;
   if($('aIns'))$('aIns').onclick=async()=>{deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted'){T.installed=true;save()}close()};
  });
@@ -1218,7 +1218,7 @@ function summary(){
  const post={};ss.forEach(s=>{post[s.post]=(post[s.post]||0)+1});
  const ck=Object.values(T.checkins).filter(Boolean);const avgCk=ck.length?(ck.reduce((x,y)=>x+y,0)/ck.length).toFixed(1):'-';
  const sv=T.survey;
- const lines=['Nubi prueba · '+T.code,'Edad: '+(AGES[T.age]||'-'),'Desde: '+(T.start?T.start.slice(0,10):'-')+' · días de uso: '+usedDays()+' · minutos en app: '+mins+' · instalada: '+(T.installed||standalone()?'sí':'no'),
+ const lines=['Hilvana prueba · '+T.code,'Edad: '+(AGES[T.age]||'-'),'Desde: '+(T.start?T.start.slice(0,10):'-')+' · días de uso: '+usedDays()+' · minutos en app: '+mins+' · instalada: '+(T.installed||standalone()?'sí':'no'),
   'Respiraciones: '+ss.length+' · ánimo antes (1-5): '+avgPre+' · después: '+(Object.entries(post).map(([k,v])=>k+' '+v).join(', ')||'-'),
   'Ánimo del día (1-5): '+avgCk+' en '+ck.length+' días',
   'Juego: compañero '+(g.type||'-')+' · mundo '+(g.world||'-')+' · gotas '+(g.drops||0)+' · días con calma '+((g.days||[]).length),
@@ -1229,7 +1229,7 @@ function summary(){
 }
 async function share(){
  const text=summary();
- try{if(navigator.share){await navigator.share({title:'Mis resultados de Nubi',text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{if(navigator.share){await navigator.share({title:'Mis resultados de Hilvana',text});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);toast('Copiado. Pégalo en un mensaje a quien te invitó')}catch(e){open('<h2>Copia este texto</h2><textarea readonly style="min-height:220px">'+esc(text)+'</textarea><div class="acts"><button id="aX">Cerrar</button></div>',()=>{$('aX').onclick=close})}
 }
 
@@ -1237,8 +1237,8 @@ async function share(){
 function ics(){
  const g=game(),times=(g.times&&g.times.length?g.times:['08:00','16:00','21:00']),names=['Despertar','Después de la escuela o el trabajo','Antes de dormir'];
  const d=new Date(),ds=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
- let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Nubi//Pruebas//ES\r\nCALSCALE:GREGORIAN\r\n';
- times.forEach((t,i)=>{const [h,m]=t.split(':');s+='BEGIN:VEVENT\r\nUID:nubi-'+T.code+'-'+i+'@nubi\r\nDTSTAMP:'+stamp+'\r\nDTSTART:'+ds+'T'+pad(h)+pad(m)+'00\r\nDURATION:PT5M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Momento de calma con Nubi\r\nDESCRIPTION:'+(names[i]||'Momento de calma')+'. Abre Nubi y respira 2 minutos.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Momento de calma con Nubi\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n'});
+ let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Hilvana//Pruebas//ES\r\nCALSCALE:GREGORIAN\r\n';
+ times.forEach((t,i)=>{const [h,m]=t.split(':');s+='BEGIN:VEVENT\r\nUID:nubi-'+T.code+'-'+i+'@nubi\r\nDTSTAMP:'+stamp+'\r\nDTSTART:'+ds+'T'+pad(h)+pad(m)+'00\r\nDURATION:PT5M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Momento de calma con Hilvana\r\nDESCRIPTION:'+(names[i]||'Momento de calma')+'. Abre Hilvana y respira 2 minutos.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Momento de calma con Hilvana\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n'});
  s+='END:VCALENDAR\r\n';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='nubi-momentos-de-calma.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
  toast('Abre el archivo para agregar los recordatorios a tu calendario');
@@ -1256,20 +1256,20 @@ setInterval(tick,20000);
 /* ---------- panel de pruebas ---------- */
 function panel(){
  flush();const mins=Math.round(Object.values(T.secs).reduce((x,y)=>x+y,0)/60);
- open('<h2>Prueba de Nubi</h2><p>Tu código de tester (anónimo)</p><div class="code">'+T.code+'</div>'+
+ open('<h2>Prueba de Hilvana</h2><p>Tu código de tester (anónimo)</p><div class="code">'+T.code+'</div>'+
   '<h3>Tu avance en la prueba</h3>'+
   '<div class="stat"><span>Días que la usaste</span><span>'+usedDays()+'</span></div>'+
-  '<div class="stat"><span>Minutos en Nubi</span><span>'+mins+'</span></div>'+
+  '<div class="stat"><span>Minutos en Hilvana</span><span>'+mins+'</span></div>'+
   '<div class="stat"><span>Veces que respiraste</span><span>'+T.sessions.length+'</span></div>'+
   '<div class="stat"><span>Encuesta</span><span>'+(T.survey?'Contestada':usedDays()>=5?'Lista para contestar':'Se abre en el día 5')+'</span></div>'+
   '<div class="acts"><button class="go" id="aShare">Enviar resultados</button>'+(T.survey||usedDays()>=5?'<button id="aSurv">'+(T.survey?'Cambiar respuestas':'Contestar encuesta')+'</button>':'')+'</div>'+
-  '<h3>Recordatorios</h3><p>Agrega tus tres momentos de calma a tu calendario para que te avise aunque Nubi esté cerrada. Las horas se cambian en la pestaña Momentos.</p>'+
+  '<h3>Recordatorios</h3><p>Agrega tus tres momentos de calma a tu calendario para que te avise aunque Hilvana esté cerrada. Las horas se cambian en la pestaña Momentos.</p>'+
   '<div class="acts"><button id="aCal">Agregar a mi calendario</button>'+('Notification' in window&&Notification.permission==='default'?'<button id="aNot">Permitir avisos</button>':'')+'</div>'+
   '<h3>App</h3><div class="acts">'+(standalone()?'':'<button id="aInst">Poner en pantalla de inicio</button>')+'<button id="aX">Cerrar</button></div>'+
-  '<p style="margin-top:14px">Versión '+VERSION+'. Tus datos solo están en este teléfono. Si borras Nubi o los datos del navegador, se pierden.</p>',()=>{
+  '<p style="margin-top:14px">Versión '+VERSION+'. Tus datos solo están en este teléfono. Si borras Hilvana o los datos del navegador, se pierden.</p>',()=>{
   $('aShare').onclick=share;$('aCal').onclick=ics;$('aX').onclick=close;
   if($('aSurv'))$('aSurv').onclick=survey;if($('aInst'))$('aInst').onclick=()=>installTip(true);
-  if($('aNot'))$('aNot').onclick=async()=>{const r=await Notification.requestPermission();toast(r==='granted'?'Listo, te avisaremos si Nubi está abierta en segundo plano':'Sin avisos. Puedes usar el calendario');panel()};
+  if($('aNot'))$('aNot').onclick=async()=>{const r=await Notification.requestPermission();toast(r==='granted'?'Listo, te avisaremos si Hilvana está abierta en segundo plano':'Sin avisos. Puedes usar el calendario');panel()};
  });
  $('aDot').hidden=true;
 }
