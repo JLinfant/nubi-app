@@ -204,7 +204,7 @@ aside.open{transform:translate(-50%,0)}
 
 #rsvg{transition:transform .45s ease}#room.talk #rsvg{transform:translateY(-34%)}#room.talk #rtitle{opacity:0}
 #dlg .op{grid-template-columns:1fr 1fr}#dlg .op button{min-height:44px!important;line-height:1.2;padding:4px 10px!important}#dlg .op button small{display:block;margin:0}
-#dlg{position:absolute;left:10px;right:10px;bottom:66px;display:none;z-index:7;background:rgba(22,20,18,.95);border:1px solid #5a4c3f;border-radius:16px;padding:12px 14px 10px;color:#e6dfd3;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#dlg{position:absolute;left:10px;right:10px;bottom:66px;display:none;z-index:7;background:rgba(22,20,18,.95);border:1px solid #5a4c3f;border-radius:16px;padding:12px 14px 10px;color:#e6dfd3;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #dlg.on{display:block;animation:dlgIn .25s ease}@keyframes dlgIn{from{transform:translateY(14px);opacity:0}}
 #dlg::before{content:'';position:absolute;inset:4px;border-radius:12px;border:1px dashed rgba(201,138,90,.3);pointer-events:none}
 #dlg b{display:block;color:#e8b98c;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
@@ -1137,7 +1137,7 @@ const MIND={
  elio:{open:['Bienvenido al castillo.','Te esperaba, viajero.','La luz te trae.'],close:['El hilo plateado te guía.','Cuando todos respiran juntos, ella vuelve.','Ve en paz.'],lore:['Arriba hay un taller vacío con una silla y una canasta de hilos.','La Abuela cosió a cada muñeco con algo que la calmaba.','El hilo plateado se enciende cuando el mundo respira al mismo tiempo.'],ask:'¿Quién es la Abuela?'},
  cempa:{open:['¡Qué bonito verte!','Hola, corazón de tela.','Llegaste con las flores.'],close:['Recordar también es abrazar.','Que nadie se te olvide.','Hasta el próximo año.'],lore:['Las flores naranjas marcan el camino para que los que queremos nos encuentren.','Respirar recordando a alguien es una forma de visitarlo.','El papel picado baila aunque no haya viento.'],ask:'¿A quién recuerdas tú?'},
  lan:{open:['Feliz año nuevo, viajero.','Bienvenido, trae suerte.','Hola, ¿listo para soltar?'],close:['Suelta lo viejo.','Que el farol te ilumine.','Un año nuevo cabe en una respiración.'],lore:['Cada respiración larga suelta un poquito del año viejo.','Mi farol rojo guarda deseos de muchos viajeros.','Los botones de nudo se amarran una vez y aguantan años.'],ask:'¿Qué significa tu farol?'}};
-function mindOf(pid){if(!S.mind)S.mind={};return S.mind[pid]||(S.mind[pid]={aff:0,talks:0,last:0,said:[],tools:S.tools.length,hut:S.hut.lvl,asked:[]})}
+function mindOf(pid){if(!S.mind)S.mind={};return S.mind[pid]||(S.mind[pid]={aff:0,talks:(pid==='ceiba'&&S.npc&&S.npc.met)?1:0,last:0,said:[],tools:S.tools.length,hut:S.hut.lvl,asked:[]})}
 function pick(arr,M){const fresh=arr.filter(x=>!M.said.includes(x));const r=(fresh.length?fresh:arr)[Math.floor(Math.random()*(fresh.length||arr.length))];M.said.push(r);if(M.said.length>14)M.said.shift();return r}
 function foodHint(){const I=inv();if(I.carne+I.pescado+I.bayas>0)return 'Traes '+(I.carne?'carne':I.pescado?'pescado':'bayas')+' en la mochila. Cómetelo, anda.';return S.tools.includes('cana')?'En el estanque del norte pican bien a esta hora.':'Las bayas rojas no necesitan herramienta. Empieza por ahí.'}
 function mindLine(pid,intent){const P=MIND[pid]||MIND.brisa,M=mindOf(pid),V=S.surv,I=inv(),now=Date.now(),c=curQuest(),name=S.name,friend=M.aff>=4;let parts=[],act=null;
@@ -1667,7 +1667,7 @@ function explore(){
 }
 function goHome(){S.visiting=-1;mapGo(S.world);drawMap();S.px=150;near=null;$('act').classList.remove('on');save();drawPet();drawWorld();cam();render();say('De vuelta en casa',curW().name,3)}
 function travel(w){const wasV=S.visiting>=0;S.visiting=-1;S.world=w.id;mapGo(w.id);if(wasV)drawMap();S.px=150;near=null;$('act').classList.remove('on');save();drawPet();drawWorld();cam();render();say('Llegaste a '+w.name,'Camina para explorar',4)}
-$('act').onclick=()=>{if(fishS){pullFish();return}if(!near)return;if(near.k==='npc'&&npcNear){aiStart(npcNear);return}if(near.k==='fish'){enterRoom('pesca');return}if(near.k==='hunt'){doHunt();return}if(near.k==='taller'){enterRoom('taller');return}if(near.k==='gather'){if(gNear&&!work)startGather(gNear);return}if(near.k==='hutin'){mob.forEach(m=>{m.flee=1;m.life=3});enterRoom('cabana');say('Estás a salvo en tu cabaña','Nada puede entrar',4);return}if(near.k==='hutout'){S.inHut=false;save();say('Saliste de tu choza','',2);return}if(near.k==='calm'){startGame('breath');return}if(near.k==='hut'){if(S.hut.lvl>=2){enterRoom('cabana');return}openTab('choza');say('Tu choza',S.hut.lvl<3?'Constrúyela con gotas en la pestaña Choza':'Decórala en la pestaña Choza',4);return}if(near.k!=='portal'){startGame(near.k);return}
+$('act').onclick=()=>{if(fishS){pullFish();return}if(!near)return;if(near.k==='npc'){if(npcNear)aiStart(npcNear);return}if(near.k==='fish'){enterRoom('pesca');return}if(near.k==='hunt'){doHunt();return}if(near.k==='taller'){enterRoom('taller');return}if(near.k==='gather'){if(gNear&&!work)startGather(gNear);return}if(near.k==='hutin'){mob.forEach(m=>{m.flee=1;m.life=3});enterRoom('cabana');say('Estás a salvo en tu cabaña','Nada puede entrar',4);return}if(near.k==='hutout'){S.inHut=false;save();say('Saliste de tu choza','',2);return}if(near.k==='calm'){startGame('breath');return}if(near.k==='hut'){if(S.hut.lvl>=2){enterRoom('cabana');return}openTab('choza');say('Tu choza',S.hut.lvl<3?'Constrúyela con gotas en la pestaña Choza':'Decórala en la pestaña Choza',4);return}if(near.k!=='portal'){startGame(near.k);return}
  if(S.visiting>=0){goHome();return}
  const ix=WORLDS.findIndex(w=>w.id===S.world),nx=WORLDS[ix+1]||WORLDS[0];if(isOpen(nx))travel(nx);else say('Todavía no','Completa las misiones para abrir '+nx.name+' (pestaña Viaje)',4)};
 const hold=(el,d)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();walkDir=d;try{el.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{if(walkDir===d){walkDir=0;save()}}))};
@@ -1691,7 +1691,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.11-615d82';
+const VERSION='2026.12.11-574e5c';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
