@@ -192,15 +192,17 @@ aside.open{transform:translate(-50%,0)}
 #rbtns button.bite{animation:pul .5s ease-in-out infinite;background:#e2b23a;color:#1d1b19}
 #rbtns button.out{border-style:dashed;color:#c9bfae}
 #rsvg .hs{cursor:pointer}#rsvg .hs:hover{filter:brightness(1.12)}
-#dev.inroom #act,#dev.inroom #mode,#dev.inroom #quest,#dev.inroom .walk,#dev.inroom #coach{display:none!important}
+#dev.dlgon #act,#dev.dlgon #quest,#dev.inroom #act,#dev.inroom #mode,#dev.inroom #quest,#dev.inroom .walk,#dev.inroom #coach{display:none!important}
 #dev.watch #rtitle{left:30px;top:30px;font-size:12px}#dev.watch #rtitle small{display:none}#dev.watch #rbtns{left:24px;right:60px;bottom:8px;gap:4px}#dev.watch #rbtns button{min-height:28px;font-size:11px;padding:0 8px}
 
 #rsvg{transition:transform .45s ease}#room.talk #rsvg{transform:translateY(-34%)}#room.talk #rtitle{opacity:0}
 #dlg .op{grid-template-columns:1fr 1fr}#dlg .op button{min-height:44px!important;line-height:1.2;padding:4px 10px!important}#dlg .op button small{display:block;margin:0}
-#dlg{position:absolute;left:10px;right:10px;bottom:66px;display:none;background:rgba(22,20,18,.95);border:1px solid #5a4c3f;border-radius:16px;padding:12px 14px 10px;color:#e6dfd3;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#dlg{position:absolute;left:10px;right:10px;bottom:66px;display:none;z-index:7;background:rgba(22,20,18,.95);border:1px solid #5a4c3f;border-radius:16px;padding:12px 14px 10px;color:#e6dfd3;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #dlg.on{display:block;animation:dlgIn .25s ease}@keyframes dlgIn{from{transform:translateY(14px);opacity:0}}
 #dlg::before{content:'';position:absolute;inset:4px;border-radius:12px;border:1px dashed rgba(201,138,90,.3);pointer-events:none}
 #dlg b{display:block;color:#e8b98c;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+#dlg i.th{display:inline-block;animation:thk 1s ease-in-out infinite}@keyframes thk{50%{opacity:.3}}
+#dlg .ai{font-size:10px;color:#8fa8c8;letter-spacing:.08em;margin-left:6px;text-transform:none;font-weight:400}
 #dlg p{margin:0 0 8px;font-size:15px;line-height:1.4;min-height:42px}
 #dlg .op{display:grid;gap:6px}
 #dlg .op button{min-height:38px;text-align:left;padding:0 12px;border:1px solid #4d4339;background:rgba(255,255,255,.03);font-size:14px;border-radius:12px!important;position:relative}
@@ -271,7 +273,7 @@ aside.open{transform:translate(-50%,0)}
 <rect x="-60" y="-60" width="420" height="620" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply" pointer-events="none"/>
 <g id="game"></g><g id="joy" pointer-events="none"></g>
 </svg>
-<div id="room" aria-live="polite"><svg id="rsvg" viewBox="14 -40 272 600" preserveAspectRatio="xMidYMax slice"></svg><div id="rtitle"></div><div id="dlg" role="dialog" aria-live="polite"></div><div id="rbtns"></div></div><div id="hud"><span id="hName">Brisa</span><span id="clock">--:--</span><span id="drops">0 gotas</span></div>
+<div id="room" aria-live="polite"><svg id="rsvg" viewBox="14 -40 272 600" preserveAspectRatio="xMidYMax slice"></svg><div id="rtitle"></div><div id="rbtns"></div></div><div id="dlg" role="dialog" aria-live="polite"></div><div id="hud"><span id="hName">Brisa</span><span id="clock">--:--</span><span id="drops">0 gotas</span></div>
 <p id="msg"><span id="mTxt">Hola</span><span id="sub"></span></p>
 <button id="quit">Salir</button><div id="bar"><svg class="stitch" aria-hidden="true"><path id="stA" fill="none" stroke="#7a6a5a" stroke-width="1.2" stroke-dasharray="4 5"/><path id="stB" fill="none" stroke="#7a6a5a" stroke-width="1.2" stroke-dasharray="4 5"/></svg>
 <button id="bBreath" class="rb main" data-r="1" data-a="95" aria-label="Respirar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10a3 3 0 1 0-3-3"/><path d="M3 13h14a3 3 0 1 1-3 3"/><path d="M3 17h5"/></svg><span>Respirar</span><em class="bd"></em></button><button id="bFeed" class="rb" data-r="1" data-a="135" aria-label="Comer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7 0 0 1-18 0z"/><path d="M9 9c0-2 2-2 2-4M14 9c0-2 2-2 2-4"/></svg><span>Comer</span><em class="bd"></em></button><button id="bPlay" class="rb" data-r="1" data-a="175" aria-label="Jugar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3.5 3.5 3.5 12.5 0 16M12 4c-3.5 3.5-3.5 12.5 0 16"/></svg><span>Jugar</span><em class="bd"></em></button><button id="bSleep" class="rb" data-r="2" data-a="172" aria-label="Dormir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></svg><span>Dormir</span><em class="bd"></em></button>
@@ -987,7 +989,7 @@ function rodDraw(ts){const e=document.getElementById('rrod');if(!e)return;const 
  if(rf&&rf.cast){const bx=232,by=332,dip=rf.bite?5+Math.sin(ts/50)*2:Math.sin(ts/400)*1.5;o+='<path d="M176 300Q205 '+(330)+' '+bx+' '+(by+dip)+'" stroke="#e6dfd3" stroke-width="1" fill="none" opacity=".85"/>'+(rf.bite?'<ellipse cx="'+bx+'" cy="'+(by+4)+'" rx="'+(12+Math.sin(ts/80)*4).toFixed(1)+'" ry="4" fill="none" stroke="#c8dde2" stroke-width="1.4"/>':'')+'<circle cx="'+bx+'" cy="'+(by+dip).toFixed(1)+'" r="4.4" fill="#c9604a" stroke="#2e241d"/><path d="M'+(bx-4.4)+' '+(by+dip).toFixed(1)+'h8.8" stroke="#efe6d6" stroke-width="2"/>'}
  else o+='<path d="M176 300v40" stroke="#e6dfd3" stroke-width="1" opacity=".7"/>';
  e.innerHTML=o;const w=document.getElementById('rwav');if(w){let h='';for(let i=0;i<9;i++){const y=270+i*24,x=((ts/40+i*57)%340)-40;h+='<path d="M'+x.toFixed(0)+' '+y+'h'+(30+i*3)+'" stroke="#c8dde2" stroke-width="1.4" opacity="'+(.18+i*.03).toFixed(2)+'" stroke-linecap="round"/>'}w.innerHTML=h}}
-const ROOMS={cabana:{t:'Tu cabaña',d:()=>(S.inHut&&isNight()?'Aquí nada puede entrar. ':'')+'Toca la cama, la mesa o la chimenea',draw:roomCabana,btn:()=>[['cama',S.sleep?'Despertar':'Dormir'],['mesa','Comer'],['fuego','Avivar el fuego'],['obra','Decorar']]},
+const ROOMS={cabana:{t:'Tu cabaña',d:()=>(S.inHut&&isNight()?'Aquí nada puede entrar. ':'')+'Toca la cama, la mesa o la chimenea',draw:roomCabana,btn:()=>[['platicar','Platicar con '+S.name],['cama',S.sleep?'Despertar':'Dormir'],['mesa','Comer'],['fuego','Avivar el fuego'],['obra','Decorar']]},
  taller:{t:'Taller del Pueblo',d:()=>'Ceiba, la carpintera, trabaja aquí. Tócala para hablar',draw:roomTaller,btn:()=>dlg?[]:[['npc','Hablar con Ceiba']]},
  pesca:{t:'Estanque',d:()=>'Lanza y espera a que el corcho se hunda',draw:roomPesca,btn:()=>rf&&rf.cast?[['jala',rf.bite?'¡Jala!':'Esperando…']]:[['lanzar','Lanzar el anzuelo']]}};
 function enterRoom(k){room=k;rf=null;closeDlg();if(k==='taller'){npc={a:0,ph:0,say:'¡Pasa, pasa!',sayT:2.5,craft:0,fx:[],fly:null,face:0}}if(k==='cabana')S.inHut=true;if(k==='pesca'){rfCount=0;const W=regAt(S.mx,S.my);ROOMS.pesca.t='Estanque · '+(W?W.name:'')}walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;fishS=null;
@@ -997,6 +999,7 @@ function drawRoom(){if(!room)return;const R=ROOMS[room];$('room').style.backgrou
  $('rbtns').innerHTML='<button class="out" data-r="salir">‹ Salir</button>'+R.btn().map(([k,l])=>'<button data-r="'+k+'" class="'+(k==='jala'&&rf&&rf.bite?'bite':k==='lanzar'?'go':'')+'">'+l+'</button>').join('')}
 function roomAct(k){if(k==='salir'){exitRoom();return}
  if(k==='cama'){S.sleep=!S.sleep;sleepBtn();say(S.sleep?'Buenas noches':'¡Buenos días!',S.sleep?'Dormir en tu cabaña recupera salud y energía':'',3);if(!S.sleep)joy=2;drawPet()}
+ else if(k==='platicar'){aiStart('self');return}
  else if(k==='mesa'){$('bFeed').click()}
  else if(k==='fuego'){give('calma',6);S.surv.salud=Math.min(100,S.surv.salud+2);say('El fuego crepita','Te calienta y te calma un poco',2.5)}
  else if(k==='obra'){openTab('choza')}
@@ -1022,7 +1025,7 @@ const NODES={
    if(V.comida<30&&N.gift!==dayKey(new Date())){N.gift=dayKey(new Date());I.bayas+=3;t+='Uy, traes cara de hambre. Toma, te regalo 3 bayas de mi canasta. ';npc.fly={t:0,txt:'+3 bayas'}}
    else if(isNight())t+='Afuera ya andan las sombras. Aquí adentro estás a salvo. ';
    else{const can=Object.entries(TOOLS).find(([k,x])=>!S.tools.includes(k)&&canPay(x.need));t+=can?'Traes buena carga. Te alcanza para un '+can[1].l.toLowerCase()+'. ':'¿En qué te ayudo hoy? '}}
-  return {t,o:[['herr','Fabrícame una herramienta'],['disenos','Quiero ver planos de cabañas'],['consejo','¿Algún consejo?'],['adios','Nada, solo pasaba a saludar']]}},
+  return {t,o:(SAMPLE?[['ai','Platicar con Ceiba']]:[]).concat([['herr','Fabrícame una herramienta'],['disenos','Quiero ver planos de cabañas'],['consejo','¿Algún consejo?'],['adios','Nada, solo pasaba a saludar']])}},
  herr(){npc.face=1;const L=Object.entries(TOOLS).filter(([k])=>!S.tools.includes(k));
   if(!L.length)return {t:'Ya te hice todo lo que sé hacer. ¡Cuídalas, que una buena herramienta dura años!',o:[['hola','Otra cosa'],['adios','Gracias, Ceiba']]};
   return {t:'Elige y te lo hago aquí mismo. Tú pones el material.',o:L.map(([k,x])=>['craft:'+k,x.l+'<small>'+needShort(x.need)+'</small>',!canPay(x.need)]).concat([['hola','Mejor otra cosa']])}},
@@ -1039,14 +1042,14 @@ const NODES={
   return {t:T[Math.floor(Math.random()*Math.min(T.length,T.length>3?4:T.length))],o:[['consejo','Otro consejo'],['hola','Otra cosa'],['adios','Gracias']]}},
  adios(){closeDlg();say2(['¡Cuídate!','¡Vuelve pronto!','Que no se te enfríe la cena'][Math.floor(Math.random()*3)],2.5);return null}
 };
-function talk(id){if(!npc)return;const[k,arg]=id.split(':');const f=NODES[k];if(!f)return;const r=f(arg);save();if(!r){drawRoom();return}
+function talk(id){if(id==='hola'&&SAMPLE&&npc&&!(dlg&&dlg.pid)){aiStart('ceiba');return}if(id==='ai'){aiStart('ceiba');return}if(!npc)return;const[k,arg]=id.split(':');const f=NODES[k];if(!f)return;const r=f(arg);save();if(!r){drawRoom();return}
  npc.face=npc.face||1;dlg={t:r.t,n:0,o:r.o,wait:r.wait};const D=$('dlg');D.classList.add('on');drawDlg();drawRoom()}
-function drawDlg(){const D=$('dlg');$('room').classList.toggle('talk',!!dlg);if(!dlg){D.classList.remove('on');D.innerHTML='';return}
- const full=dlg.n>=dlg.t.length;D.innerHTML='<b>Ceiba · carpintera</b><p>'+dlg.t.slice(0,Math.floor(dlg.n))+(full?'':'<span style="opacity:.4">▍</span>')+'</p>'+(full&&!dlg.wait?'<div class="op">'+dlg.o.map(([k,l,dis])=>'<button data-o="'+k+'"'+(dis?' class="no"':'')+'>'+l+'</button>').join('')+'</div>':'')}
-function closeDlg(){dlg=null;if(npc){npc.plans=0}drawDlg()}
-$('dlg').onclick=e=>{const b=e.target.closest('button');if(b){talk(b.dataset.o);return}if(dlg&&dlg.n<dlg.t.length){dlg.n=dlg.t.length;drawDlg()}};
+function drawDlg(){const D=$('dlg');$('room').classList.toggle('talk',!!dlg&&!!room);$('dev').classList.toggle('dlgon',!!dlg);if(!dlg){D.classList.remove('on');D.innerHTML='';return}D.classList.add('on');
+ const who=dlg.who||'Ceiba · carpintera';if(dlg.think){D.innerHTML='<b>'+esc(who)+'</b><p><i class="th">'+esc(dlg.whoN||'')+' está pensando…</i></p>';return}
+ const full=dlg.n>=dlg.t.length;D.innerHTML='<b>'+esc(who)+(dlg.ai?'<span class="ai">· piensa con IA</span>':'')+'</b><p>'+esc(dlg.t.slice(0,Math.floor(dlg.n)))+(full?'':'<span style="opacity:.4">▍</span>')+'</p>'+(full&&!dlg.wait?'<div class="op">'+dlg.o.map(([k,l,dis])=>'<button data-o="'+esc(k)+'"'+(dis?' class="no"':'')+'>'+l+'</button>').join('')+'</div>':'')}
+function closeDlg(){if(aiAbort){try{aiAbort.abort()}catch(e){}aiAbort=null}dlg=null;if(npc){npc.plans=0}drawDlg()}
+$('dlg').onclick=e=>{const b=e.target.closest('button');if(b){const o=b.dataset.o;if(dlg&&dlg.pid&&(o.startsWith('ai:')||o==='bye'||o.startsWith('act:'))){aiChoose(o);return}talk(o);return}if(dlg&&dlg.n<dlg.t.length){dlg.n=dlg.t.length;drawDlg()}};
 function npcStep(dt,ts){if(!npc)return;const N=npc;
- if(dlg&&dlg.n<dlg.t.length){const before=Math.floor(dlg.n);dlg.n+=dt*48;if(Math.floor(dlg.n)!==before)drawDlg()}
  const working=N.craft>0,talking=!!dlg&&!working;
  if(working){N.craft-=dt;N.ph+=dt*16;if(N.craft<=0){N.craft=0;const r=NODES.crafted(N.craftK);save();dlg={t:r.t,n:0,o:r.o};drawDlg();drawRoom()}}
  else if(!talking)N.ph+=dt*5;
@@ -1061,6 +1064,64 @@ function npcStep(dt,ts){if(!npc)return;const N=npc;
  const e=document.getElementById('npcFx');if(e)e.innerHTML=fx;
  const sy=document.getElementById('npcSay');if(sy){if(N.sayT>0){N.sayT-=dt;const w=Math.max(54,N.say.length*6.4+18);sy.innerHTML='<g transform="translate(244 '+(318+Math.sin(ts/300)*2).toFixed(1)+')"><rect x="'+(-w/2)+'" y="-16" width="'+w+'" height="24" rx="12" fill="#efe6d6" stroke="#2e241d" stroke-width="1.5"/><path d="M-4 8l6 9l4 -9z" fill="#efe6d6" stroke="#2e241d" stroke-width="1.5"/><path d="M-5 7h10" stroke="#efe6d6" stroke-width="3"/><text y="1" text-anchor="middle" font-size="11" fill="#2e241d">'+N.say+'</text></g>'}else{N.sayT=0;sy.innerHTML=''}}
  const pl=document.querySelector('[data-h="planos"]');if(pl)pl.style.filter=N.plans?'drop-shadow(0 0 8px #ffd27a)':''}
+/* ---------- personajes con inteligencia ---------- */
+let SAMPLE=null,aiAbort=null;
+(async()=>{try{if(window.claude&&window.claude.use)SAMPLE=await window.claude.use('sample')}catch(e){SAMPLE=null}})();
+const PERS={
+ ceiba:{n:'Ceiba',r:'la carpintera del Pueblo del Molino',p:'práctica, cálida, de humor seco; habla de madera, oficios y de su abuela costurera; fabrica herramientas y vende planos de cabañas'},
+ self:{r:'el muñeco de tela que acompaña al jugador',p:'leal, tierno sin ser infantil, observador; nota cómo se siente el jugador y lo dice con sinceridad; le preocupa que coma y descanse'},
+ brisa:{r:'una viajera del Pueblo del Molino',p:'curiosa y ligera; habla del viento, del molino y de caminos nuevos'},
+ musgo:{r:'el guardián del Bosque de los Gigantes',p:'lento y sabio, frases cortas; habla de árboles, paciencia y de los gigantes que duermen'},
+ lechu:{r:'la cuidadora del Puente de las Ruinas',p:'observadora y misteriosa; responde con preguntas; colecciona retazos con nombres bordados'},
+ farolin:{r:'el guía del Farol',p:'protector y valiente; conoce las sombras de la noche y enseña a no temerles'},
+ ascua:{r:'el pequeño dragón de la Cueva de la Brasa',p:'cálido e impulsivo; se emociona fácil y está aprendiendo a calmarse respirando'},
+ elio:{r:'el guardián del Castillo Dorado',p:'sereno y solemne; sabe del hilo plateado y de la Abuela que cosió a todos'},
+ cempa:{r:'la visitante de Día de Muertos',p:'alegre y nostálgica; habla de recordar a quienes quieres'},
+ lan:{r:'el visitante del Año Nuevo Lunar',p:'ordenado y esperanzado; habla de soltar lo viejo'}};
+function pName(pid){return pid==='self'?S.name:pid==='ceiba'?'Ceiba':(TYPES[pid]&&TYPES[pid].name)||pid}
+function gameState(){const c=curQuest(),I=inv(),W=curW(),h=new Date().getHours();return {hora:pad(h)+':'+pad(new Date().getMinutes()),es_de_noche:isNight(),mundo:W.name,salud:Math.round(S.surv.salud),comida:Math.round(S.surv.comida),animo:Math.round((S.needs.calma+S.needs.alegria)/2),inventario:{madera:I.madera,piedra:I.piedra,cuarzo:I.cuarzo,pescado:I.pescado,carne:I.carne,bayas:I.bayas},gotas:S.drops,herramientas:S.tools,cabana:{etapa:S.hut.lvl,diseno:DESIGNS[S.hut.style||'rustica'].l},mision_actual:c?c.m.t:'viaje completo',nombre_del_muneco:S.name}}
+function memOf(pid){if(!S.mem)S.mem={};return S.mem[pid]||(S.mem[pid]=[])}
+const ACTS={give_bayas:'Regalar 3 bayas (solo si tiene hambre)',hint_mission:'Dar una pista de su misión actual',calm_breath:'Invitar a respirar juntos',craft_menu:'Ofrecer fabricar herramientas (solo Ceiba)',plans_menu:'Mostrar planos de cabañas (solo Ceiba)'};
+async function aiLine(pid,choice){const P=PERS[pid]||{r:'habitante de Hilvana',p:'amable'},D=dlg,hist=(D&&D.hist||[]).slice(-8).map(x=>x[0]+': '+x[1]).join('\n');
+ const prompt='Eres '+pName(pid)+', '+P.r+', en Hilvana: un juego de calma y supervivencia suave donde muñecos de tela viven en mundos cosidos como una colcha. Tono sereno, onírico y algo surreal, para jugadores de 12 años en adelante. Nada de violencia explícita, romance, sustos fuertes ni temas adultos. Nunca pidas ni menciones datos personales reales. Personalidad: '+P.p+'.\n'+
+ 'Hablas español de México, en primera persona, sin emojis, en máximo 40 palabras. Reacciona de verdad al estado del jugador y a lo que recuerdas; sé específico, no genérico.\n'+
+ 'Estado del jugador (JSON): '+JSON.stringify(gameState())+'\nLo que recuerdas de este jugador: '+(memOf(pid).join(' | ')||'nada todavía, es la primera vez que hablan')+'\nConversación hasta ahora:\n'+(hist||'(empieza)')+'\nEl jugador '+(choice?'acaba de decir: "'+choice+'"':'se acerca a hablar contigo')+'.\n'+
+ 'Acciones permitidas (usa "none" si no aplica): '+Object.entries(ACTS).map(([k,v])=>k+' = '+v).join('; ')+'.\n'+
+ 'Responde SOLO con JSON: {"line":"lo que dices","options":["respuesta 1","respuesta 2","respuesta 3"],"action":"none","remember":"un dato breve y nuevo que quieras recordar del jugador, o vacío"}. Las options son respuestas cortas que el jugador podría decir (máximo 7 palabras cada una): una curiosa, una práctica sobre el juego y una para despedirse.';
+ aiAbort=new AbortController();const r=await SAMPLE.json(prompt,{modelTier:'quick',cache:false,signal:aiAbort.signal});aiAbort=null;
+ if(!r||typeof r.line!=='string')throw new Error('bad');return {line:r.line.slice(0,320),options:(Array.isArray(r.options)?r.options:[]).filter(x=>typeof x==='string').slice(0,3).map(x=>x.slice(0,60)),action:ACTS[r.action]?r.action:'none',remember:typeof r.remember==='string'?r.remember.slice(0,90):''}}
+function fallbackLine(pid,choice){const T=pid==='self'?(S.surv.comida<30?'Oye… tengo hambre. ¿Pescamos algo?':S.surv.salud<40?'Me siento cansado. ¿Vamos a la cabaña?':'Me gusta caminar contigo. Respira conmigo un momento.'):pid==='ceiba'?'La madera no se apura, y tú tampoco deberías.':(TIPS[(WORLDS.find(w=>w.pet===pid)||{}).id]||'Qué bueno verte por aquí.');return {line:choice&&/adiós|luego|voy/i.test(choice)?'Hasta pronto.':T,options:['¿Qué haces aquí?','¿Algún consejo?','Me tengo que ir'],action:'none',remember:''}}
+async function aiStart(pid){dlg={pid,who:pid==='self'?S.name+' · tu muñeco':pid==='ceiba'?'Ceiba · carpintera':pName(pid)+' · '+(PERS[pid]?PERS[pid].r.replace(/^(el|la|una|un) /,''):''),whoN:pName(pid),hist:[],t:'',n:0,o:[],ai:!!SAMPLE};walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;await aiTurn(null)}
+async function aiTurn(choice){const D=dlg;if(!D)return;D.think=true;drawDlg();if(npc&&D.pid==='ceiba')npc.say='';
+ let r;try{r=SAMPLE?await aiLine(D.pid,choice):fallbackLine(D.pid,choice)}catch(e){if(e&&e.code==='not_granted')SAMPLE=null;r=fallbackLine(D.pid,choice);D.ai=false}
+ if(dlg!==D)return;D.think=false;D.hist.push([pName(D.pid),r.line]);if(r.remember){const m=memOf(D.pid);if(!m.includes(r.remember)){m.push(r.remember);if(m.length>6)m.shift()}}
+ const o=r.options.map((x,i)=>['ai:'+i,esc(x)]);D.opts=r.options;
+ if(r.action==='give_bayas'){const k='gift_'+D.pid,dk=dayKey(new Date());if(S.mem[k]!==dk&&S.surv.comida<60){S.mem[k]=dk;inv().bayas+=3;if(npc&&D.pid==='ceiba')npc.fly={t:0,txt:'+3 bayas'};say('+3 bayas','Regalo de '+pName(D.pid),3)}}
+ if(r.action==='hint_mission'){const c=curQuest();if(c)o.unshift(['act:mis','Ver la misión: '+esc(c.m.t)])}
+ if(r.action==='calm_breath')o.unshift(['act:breath','Respirar juntos'])
+ if(D.pid==='ceiba'){o.push(['herr','Fabrícame algo']);o.push(['disenos','Ver planos'])}
+ if(!o.some(x=>x[0]==='bye'))o.push(['bye','Adiós']);
+ D.t=r.line;D.n=0;D.o=o;save();drawDlg()}
+function aiChoose(k){const D=dlg;if(!D)return;
+ if(k==='bye'){const p=D.pid;closeDlg();if(p==='ceiba')say2('¡Cuídate!',2);return}
+ if(k==='act:breath'){closeDlg();startGame('breath');return}
+ if(k==='act:mis'){closeDlg();openTab('misiones');return}
+ const i=+k.split(':')[1],txt=(D.opts||[])[i]||'';D.hist.push(['Jugador',txt]);aiTurn(txt)}
+/* personajes del mapa con rutina propia */
+let NPCS={},npcNear=null;const NPCP={k:'npc'};
+function npcMapStep(dt,ts){const g=document.getElementById('mnpcs');if(!g)return;if(S.visiting>=0){g.innerHTML='';npcNear=null;return}let h='',best=null,bd=70;const night=isNight();
+ WORLDS.forEach(W=>{if(!isOpen(W)||W.pet===S.type)return;const[cx,cy]=rc(W.id),hx=cx+90,hy=cy+40;if(Math.hypot(S.mx-hx,S.my-hy)>700)return;
+  const N=NPCS[W.id]||(NPCS[W.id]={x:hx,y:hy,vx:0,vy:0,t:1,f:-1,greet:0,bub:'',bubT:0,wave:0});const dx=S.mx-N.x,dy=S.my-N.y,d=Math.hypot(dx,dy);
+  if(night){N.vx=N.vy=0;if(d<120&&!N.greet){N.greet=1;N.bub='zzz… cuidado con las sombras';N.bubT=3}}
+  else if(dlg&&dlg.pid===W.pet){N.vx=N.vy=0;N.f=dx>0?1:-1}
+  else if(d<170){N.vx=N.vy=0;N.f=dx>0?1:-1;if(!N.greet){N.greet=1;N.wave=1.2;const G=S.surv.comida<30?'¿Comiste algo hoy, '+S.name+'?':S.surv.salud<40?'Te ves cansado. Descansa un poco.':['¡Hola, '+S.name+'!','Te estaba esperando.','¿Vienes a platicar?'][Math.floor(Math.random()*3)];N.bub=G;N.bubT=2.8}}
+  else{if(d>260)N.greet=0;N.t-=dt;if(N.t<=0){N.t=rnd(1.5,4);const go=Math.random()<.6,a=Math.random()*6.283;N.vx=go?Math.cos(a)*22:0;N.vy=go?Math.sin(a)*14:0}const ox=N.x+N.vx*dt-hx,oy=N.y+N.vy*dt-hy;if(Math.hypot(ox,oy)>60){N.vx=-ox*.5;N.vy=-oy*.5}if(Math.abs(N.vx)>3)N.f=N.vx>0?1:-1}
+  N.x+=N.vx*dt;N.y+=N.vy*dt;N.wave=Math.max(0,N.wave-dt);N.bubT=Math.max(0,N.bubT-dt);
+  const mv=Math.hypot(N.vx,N.vy)>3,bob=night?0:mv?-Math.abs(Math.sin(ts/110))*3:Math.sin(ts/600)*1.2,tilt=N.wave>0?Math.sin(ts/90)*8:mv?Math.sin(ts/110)*3:0;
+  h+='<g transform="translate('+N.x.toFixed(1)+' '+N.y.toFixed(1)+')"><ellipse rx="18" ry="5" fill="#120d0a" opacity=".22"/><g transform="translate(0 '+(-30+bob).toFixed(1)+') rotate('+tilt.toFixed(1)+') scale('+(.4*N.f)+' '+(night?.34:.4)+')">'+doll(W.pet,TYPES[W.pet].c)+'</g>'+(night?'<text x="12" y="-64" font-size="12" fill="#c9d2e8">z</text>':'');
+  if(N.bubT>0){const w=Math.max(60,N.bub.length*5.6+16);h+='<g transform="translate(0 -86)"><rect x="'+(-w/2)+'" y="-14" width="'+w+'" height="20" rx="10" fill="#efe6d6" stroke="#2e241d" stroke-width="1.3"/><path d="M-3 6l4 7l3 -7z" fill="#efe6d6" stroke="#2e241d" stroke-width="1.3"/><text y="0" text-anchor="middle" font-size="9.5" fill="#2e241d">'+esc(N.bub)+'</text></g>'}
+  h+='</g>';if(d<bd){bd=d;best=W.pet}});
+ g.innerHTML=h;npcNear=best}
 /* ---------- tutorial y tareas ---------- */
 const TUT=[
  {ev:'start',t:'Bienvenido a Hilvana',d:'Este mundo es una colcha de parches cosidos. Tu muñeco te acompaña y se calma cuando tú te calmas.',b:'Empezar'},
@@ -1400,7 +1461,6 @@ function drawMap(){
    const lst=MLIST[W.id];for(let i=0;i<75;i++){const x=a+40+r()*(RW-80),y=b+60+r()*(RH-120);if(Math.abs(x-cx-L[1])<130&&Math.abs(y-cy-L[2])<120)continue;if(zoneHit(x-cx,y-cy,W.id))continue;if(Math.hypot(x-cx,y-cy)<110)continue;{const[hx,hy]=hutPos();if(Math.hypot(x-hx,y-hy)<290)continue}const kind=lst[i%lst.length],id=W.id+'_'+i,dep=NODE[kind]&&cutToday(id,kind),sv=obj(kind,W,r);mapItems.push({x,y,s:dep?obj(NODE[kind]==='madera'?'stump':NODE[kind]==='bayas'?'bush':'pebbles',W,r):sv,pending:1,kind,id,dep})}
    {const wk={pueblo:'tree',bosque:'pine',ruinas:'tree',farol:'pine',cueva:'rock',castillo:'tree'}[W.id],R=[...Array(26).fill(wk),...Array(18).fill('stone'),...Array(6).fill('rock'),...Array(9).fill('ore'),...Array(10).fill('berry')];const[hx,hy]=hutPos();for(let i=0;i<R.length;i++){const x=a+50+r()*(RW-100),y=b+70+r()*(RH-140);if(Math.hypot(x-cx,y-cy)<110||Math.hypot(x-hx,y-hy)<290||zoneHit(x-cx,y-cy,W.id))continue;const kind=R[i],id=W.id+'_r'+i,dep=cutToday(id,kind);mapItems.push({x,y,s:dep?obj(NODE[kind]==='madera'?'stump':NODE[kind]==='bayas'?'bush':'pebbles',W,r):obj(kind,W,r),pending:1,kind,id,dep})}}
    mapItems.push({x:cx-230,y:cy-260,s:obj('bench',W,r)},{x:cx-220,y:cy+260,s:obj('lookout',W,r)});
-   if(W.pet!==S.type)mapItems.push({x:cx+90,y:cy+40,s:'<ellipse rx="22" ry="6" fill="#120d0a" opacity=".2"/><g transform="translate(0 -30) scale(-.4 .4)">'+doll(W.pet,TYPES[W.pet].c)+'</g>',npc:W.id});
    mapItems.push({x:cx-60,y:cy-90,s:'<rect x="-2" y="-40" width="4" height="40" fill="#6b5236" stroke="#3b302a"/><rect x="-60" y="-62" width="120" height="24" rx="4" fill="#efe2cc" stroke="#3b302a" stroke-width="2"/><path d="M-55 -58h110v16h-110z" fill="none" stroke="#a8987e" stroke-dasharray="3 3"/><text y="-45" text-anchor="middle" font-size="11.5" fill="#3b302a" font-family="Outfit,sans-serif">'+W.name+'</text>'});
   }
  });
@@ -1411,7 +1471,7 @@ function drawMap(){
  if(!visit&&isOpen(WORLDS[0])){const[cx,cy]=rc('pueblo');mapItems.push({x:cx+ZT.dx,y:cy+ZT.dy,s:'<g transform="scale(1.3)">'+tallerSvg()+'</g>'})}
  if(!visit){const[hx,hy]=hutPos();mapItems.push({x:hx,y:hy,s:'<g transform="scale(1.5)">'+hutSvg(S.hut,true)+'</g>'})}
  if(visit){const f=FRIENDS[S.visiting],[cx,cy]=rc(f.w);mapItems.push({x:cx-190,y:cy+40,s:'<g transform="scale(1.5)">'+hutSvg(f.hut,false)+'</g>'});mapItems.push({x:cx-90,y:cy+70,s:'<ellipse rx="22" ry="6" fill="#120d0a" opacity=".2"/><g transform="translate(0 -30) scale(.4 .4)">'+doll(f.t,f.c)+'</g><text y="-80" text-anchor="middle" font-size="13" fill="#3b302a" font-family="Outfit,sans-serif">'+f.n+'</text>',friend:1})}
- g+='<g id="mground">'+dr+'</g><g id="mdust"></g><g id="mobj"></g><g id="mmob"></g><g id="mfauna"></g><g id="mfish"></g>';
+ g+='<g id="mground">'+dr+'</g><g id="mdust"></g><g id="mobj"></g><g id="mmob"></g><g id="mfauna"></g><g id="mnpcs"></g><g id="mfish"></g>';
  // niebla de parches por coser
  let fog='';WORLDS.forEach((W,i)=>{if(isOpen(W)||W.id===fw)return;const[a,b]=REG[W.id],r=rng(i*17+3);for(let k=0;k<30;k++)fog+='<circle cx="'+(a+80+r()*(RW-160)).toFixed(0)+'" cy="'+(b+80+r()*(RH-160)).toFixed(0)+'" r="'+(110+r()*120).toFixed(0)+'" fill="#f4efe6" opacity=".55"/>';
   const[cx,cy]=rc(W.id);fog+='<text x="'+cx+'" y="'+(cy+40)+'" text-anchor="middle" font-size="22" fill="#6b5a46" font-family="Outfit,sans-serif">Por coser</text><text x="'+cx+'" y="'+(cy+66)+'" text-anchor="middle" font-size="13" fill="#6b5a46" font-family="Outfit,sans-serif">Completa las misiones de '+WORLDS[i-1].name+'</text>'});
@@ -1451,7 +1511,7 @@ function blocked(x,y){
 }
 function mapStep(dt,ts){
  mapWarn-=dt;
- const busy=game||$('pick').classList.contains('on')||$('moods').classList.contains('on')||$('sense').classList.contains('on');
+ const busy=game||dlg||$('pick').classList.contains('on')||$('moods').classList.contains('on')||$('sense').classList.contains('on');
  const working=workStep(dt);fishStep(dt,ts);const stop=busy||S.sleep||S.inHut||working||(fishS&&!((jy.on&&jy.mag>.3)||walkDir||walkY));if(S.inHut)mTgt=null;
  let tx=0,ty=0;const MAX=135*(S.surv.comida<15||S.surv.salud<30?.7:1);
  if(!stop){
@@ -1483,10 +1543,9 @@ function mExplore(){
    if(Math.hypot(S.mx-x,S.my-y)<22){got.push(i);S.drops++;S.xp++;st('drops');const el=document.getElementById('md_'+W.id+'_'+i);if(el)el.remove();hearts(2,150,300,'#9fd3ff');say('+1 gota',got.length+' de 12 en '+W.name+' hoy',1.5);renderNeeds()}}}
  const[hx,hy]=hutPos();const nearHut=S.visiting<0&&Math.hypot(S.mx-hx,S.my-hy-40)<120;if(nearHut)tutEv('hut');const mb=mob.find(m=>!m.flee&&Math.hypot(S.mx-m.x,S.my-m.y)<140);
  let gi=null;if(S.visiting<0){let bd=48;for(const it of mapItems){if(!it.kind||!NODE[it.kind]||it.dep)continue;const d=Math.hypot(S.mx-it.x,(S.my-it.y)*1.6);if(d<bd){bd=d;gi=it}}}gNear=gi;
- const p=S.inHut?HUTOUT:mb?CALMP:(nearHut&&S.hut.lvl>=2&&isNight())?HUTIN:MPOI.find(q=>Math.hypot(S.mx-cx-q.dx,S.my-cy-q.dy)<60)||(nearHut?HUTP:null)||(nearTaller()?TALLERP:null)||(nearAnimal()?HUNTP:null)||(nearPond()?FISHP:null)||(gi?GATHERP:null);
+ const p=S.inHut?HUTOUT:mb?CALMP:(nearHut&&S.hut.lvl>=2&&isNight())?HUTIN:MPOI.find(q=>Math.hypot(S.mx-cx-q.dx,S.my-cy-q.dy)<60)||(nearHut?HUTP:null)||(npcNear?NPCP:null)||(nearTaller()?TALLERP:null)||(nearAnimal()?HUNTP:null)||(nearPond()?FISHP:null)||(gi?GATHERP:null);
  if(fishS)return;
- if(p!==mNear||(p===GATHERP&&$('act').dataset.g!==(gi&&gi.id))){mNear=p;near=p;const a=$('act');a.dataset.g=gi?gi.id:'';if(p){a.textContent=p.k==='fish'?'Ir a pescar':p.k==='hunt'?(S.tools.includes('lazo')?'Lanzar el lazo':'Cazar (necesitas lazo)'):p.k==='taller'?'Entrar al taller':p.k==='gather'?gatherLabel(gi):p.k==='hutin'?'Refugiarte en tu choza':p.k==='hutout'?'Salir de la choza':p.k==='calm'?'Respirar para calmarlo':p.k==='hut'?(S.hut.lvl>=2?'Entrar a tu cabaña':'Construir tu choza'):POIK[p.k];a.classList.add('on')}else a.classList.remove('on')}
- if(toastT<=0&&Math.hypot(S.mx-cx-90,S.my-cy-40)<50&&W.pet!==S.type)say(TYPES[W.pet].label+' te dice:',TIPS[W.id],5);
+ if(p!==mNear||(p===GATHERP&&$('act').dataset.g!==(gi&&gi.id))||(p===NPCP&&$('act').dataset.n!==npcNear)){$('act').dataset.n=npcNear||'';mNear=p;near=p;const a=$('act');a.dataset.g=gi?gi.id:'';if(p){a.textContent=p.k==='npc'?'Hablar con '+pName(npcNear):p.k==='fish'?'Ir a pescar':p.k==='hunt'?(S.tools.includes('lazo')?'Lanzar el lazo':'Cazar (necesitas lazo)'):p.k==='taller'?'Entrar al taller':p.k==='gather'?gatherLabel(gi):p.k==='hutin'?'Refugiarte en tu choza':p.k==='hutout'?'Salir de la choza':p.k==='calm'?'Respirar para calmarlo':p.k==='hut'?(S.hut.lvl>=2?'Entrar a tu cabaña':'Construir tu choza'):POIK[p.k];a.classList.add('on')}else a.classList.remove('on')}
  if(S.visiting>=0&&toastT<=0&&Math.hypot(S.mx-cx+90,S.my-cy-70)<50)say(FRIENDS[S.visiting].n+' te saluda','¡Gracias por visitar mi mundo!',4);
 }
 function setMode(m,keep){
@@ -1506,7 +1565,7 @@ $('vPhone').onclick=()=>view(false);$('vWatch').onclick=()=>view(true);
 /* ---------- loop ---------- */
 let lt=0,acc=0,decT=0;
 function loop(ts){
- const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;if(S&&S.surv)survStep(dt);
+ const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;if(dlg&&!dlg.think&&dlg.n<dlg.t.length){const b0=Math.floor(dlg.n);dlg.n+=dt*48;if(Math.floor(dlg.n)!==b0)drawDlg()}if(vm==='mapa'&&!room&&S)npcMapStep(dt,ts);if(S&&S.surv)survStep(dt);
  if(game){game.t+=dt;game.step(dt);if(game)$('game').innerHTML=game.draw()}
  const busy=game||$('pick').classList.contains('on')||$('moods').classList.contains('on')||$('sense').classList.contains('on');
  if(room)roomStep(dt,ts);if(vm==='mapa'&&!room)mapStep(dt,ts);else if(!room){walking=!!walkDir&&!busy&&!S.sleep;
@@ -1537,7 +1596,7 @@ function explore(){
 }
 function goHome(){S.visiting=-1;mapGo(S.world);drawMap();S.px=150;near=null;$('act').classList.remove('on');save();drawPet();drawWorld();cam();render();say('De vuelta en casa',curW().name,3)}
 function travel(w){const wasV=S.visiting>=0;S.visiting=-1;S.world=w.id;mapGo(w.id);if(wasV)drawMap();S.px=150;near=null;$('act').classList.remove('on');save();drawPet();drawWorld();cam();render();say('Llegaste a '+w.name,'Camina para explorar',4)}
-$('act').onclick=()=>{if(fishS){pullFish();return}if(!near)return;if(near.k==='fish'){enterRoom('pesca');return}if(near.k==='hunt'){doHunt();return}if(near.k==='taller'){enterRoom('taller');return}if(near.k==='gather'){if(gNear&&!work)startGather(gNear);return}if(near.k==='hutin'){mob.forEach(m=>{m.flee=1;m.life=3});enterRoom('cabana');say('Estás a salvo en tu cabaña','Nada puede entrar',4);return}if(near.k==='hutout'){S.inHut=false;save();say('Saliste de tu choza','',2);return}if(near.k==='calm'){startGame('breath');return}if(near.k==='hut'){if(S.hut.lvl>=2){enterRoom('cabana');return}openTab('choza');say('Tu choza',S.hut.lvl<3?'Constrúyela con gotas en la pestaña Choza':'Decórala en la pestaña Choza',4);return}if(near.k!=='portal'){startGame(near.k);return}
+$('act').onclick=()=>{if(fishS){pullFish();return}if(!near)return;if(near.k==='npc'&&npcNear){aiStart(npcNear);return}if(near.k==='fish'){enterRoom('pesca');return}if(near.k==='hunt'){doHunt();return}if(near.k==='taller'){enterRoom('taller');return}if(near.k==='gather'){if(gNear&&!work)startGather(gNear);return}if(near.k==='hutin'){mob.forEach(m=>{m.flee=1;m.life=3});enterRoom('cabana');say('Estás a salvo en tu cabaña','Nada puede entrar',4);return}if(near.k==='hutout'){S.inHut=false;save();say('Saliste de tu choza','',2);return}if(near.k==='calm'){startGame('breath');return}if(near.k==='hut'){if(S.hut.lvl>=2){enterRoom('cabana');return}openTab('choza');say('Tu choza',S.hut.lvl<3?'Constrúyela con gotas en la pestaña Choza':'Decórala en la pestaña Choza',4);return}if(near.k!=='portal'){startGame(near.k);return}
  if(S.visiting>=0){goHome();return}
  const ix=WORLDS.findIndex(w=>w.id===S.world),nx=WORLDS[ix+1]||WORLDS[0];if(isOpen(nx))travel(nx);else say('Todavía no','Completa las misiones para abrir '+nx.name+' (pestaña Viaje)',4)};
 const hold=(el,d)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();walkDir=d;try{el.setPointerCapture(e.pointerId)}catch(_){}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{if(walkDir===d){walkDir=0;save()}}))};
