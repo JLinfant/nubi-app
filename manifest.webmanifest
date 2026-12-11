@@ -1,0 +1,17 @@
+{
+ "name": "Nubi: tu compañero de calma",
+ "short_name": "Nubi",
+ "description": "Un compañero de tela que te acompaña a respirar y relajarte unos minutos al día.",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#eee8dc",
+ "theme_color": "#eee8dc",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
