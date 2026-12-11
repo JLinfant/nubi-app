@@ -33,7 +33,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .sheet .opts button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .sheet .faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
 .sheet .faces button{border:1px solid var(--line);border-radius:14px;padding:6px 0;font-size:13px;line-height:1.2;min-height:58px}
-.sheet .faces button span{display:block;font-size:24px}
+.sheet .faces button span{display:block;font-size:20px;font-weight:500}
 .sheet .faces button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .sheet .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .sheet .acts button{border:1px solid var(--line)}

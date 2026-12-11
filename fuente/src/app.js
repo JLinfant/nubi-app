@@ -9,12 +9,13 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FACES=[['😣','Muy mal'],['😕','Mal'],['😐','Normal'],['🙂','Bien'],['😌','Muy bien']];
-const AGES=['9 a 12 años','13 a 17 años','18 años o más'];
+const FACES=[['1','Muy mal'],['2','Mal'],['3','Normal'],['4','Bien'],['5','Muy bien']];
+const AGES=['12 años','13 a 17 años','18 años o más'];
 const SURVEY=[
  {id:'relaja',t:'¿Nubi te ayudó a relajarte?',type:'faces'},
  {id:'facil',t:'¿Fue fácil entender qué hacer?',type:'faces'},
- {id:'gusta',t:'¿Qué tanto te gusta tu compañero?',type:'faces'},
+ {id:'gusta',t:'¿Qué tanto te gusta el estilo y el mundo de Nubi?',type:'faces'},
+ {id:'serio',t:'¿Cómo te pareció el tono?',type:'opts',o:['Muy infantil','Adecuado','Demasiado oscuro']},
  {id:'recomienda',t:'¿Se lo recomendarías a un amigo?',type:'opts',o:['Sí','Tal vez','No']},
  {id:'favorito',t:'¿Qué fue lo que más te gustó?',type:'opts',o:['Respirar','Minijuegos','Caminar por los mundos','Cuidar a mi compañero','Amigos y visitas','Otra cosa']},
  {id:'reloj',t:'¿Lo usarías en un reloj inteligente?',type:'opts',o:['Sí, tengo reloj','Sí, si tuviera','No']},
@@ -46,7 +47,7 @@ const facesHtml=(name,val)=>'<div class="faces" data-q="'+name+'">'+FACES.map((f
 /* ---------- bienvenida (primera vez) ---------- */
 function welcome(){
  let age=T.age;
- const html=()=>'<h2>Hola, gracias por probar Nubi</h2><p>Nubi es un compañero de tela que te acompaña a respirar y relajarte unos minutos al día. Esta es una versión de prueba.</p>'+
+ const html=()=>'<h2>Bienvenido a la prueba de Nubi</h2><p>Un muñeco de tela cosido a mano te espera en un mundo extraño y silencioso. Te acompaña a respirar y a bajar el ritmo unos minutos al día. Esta es una versión de prueba.</p>'+
   '<h3>¿Cuántos años tienes?</h3><div class="opts">'+AGES.map((a,i)=>'<button data-v="'+i+'" aria-pressed="'+(age==i)+'">'+a+'</button>').join('')+'</div>'+
   '<div id="aKid"></div>'+
   '<p style="margin-top:16px">No te pedimos tu nombre, correo ni ubicación. Lo que haces en Nubi se queda en este teléfono. Al final te pediremos que compartas un resumen anónimo con quien te invitó.</p>'+
@@ -54,8 +55,8 @@ function welcome(){
   '<div class="acts"><button class="go" id="aGo" disabled>Empezar</button></div>';
  open(html(),box=>{
   const upd=()=>{$('aGo').disabled=!(age!=null&&$('aOk').checked);
-   $('aKid').innerHTML=age==0||age==1?'<p style="color:var(--ink)">Pide a tu mamá, papá o a un adulto que te cuide que lea esto contigo y marque la casilla.</p>':'';
-   $('aOkT').textContent=age==0||age==1?'Soy el adulto responsable y acepto que mi hijo o hija pruebe Nubi y comparta su resumen anónimo.':'Acepto probar Nubi y compartir mi resumen anónimo.'};
+   $('aKid').innerHTML=age==0||age==1?'<p style="color:var(--ink)">Como eres menor de edad, pide a tu mamá, papá o tutor que lea esto contigo y marque la casilla.</p>':'';
+   $('aOkT').textContent=age==0||age==1?'Soy la madre, el padre o el tutor y acepto que mi hijo o hija pruebe Nubi y comparta su resumen anónimo.':'Acepto probar Nubi y compartir mi resumen anónimo.'};
   pick(box,'.opts button',v=>{age=Number(v);upd()});$('aOk').onchange=upd;upd();
   $('aGo').onclick=()=>{T.age=age;T.consent=true;T.start=T.start||new Date().toISOString();save();close();setTimeout(installTip,400)};
  },false);
@@ -106,7 +107,7 @@ document.addEventListener('click',e=>{
 function checkin(){
  if(!T.consent||sheet.classList.contains('on'))return;
  const k=dayKey(new Date());if(T.checkins[k]||!T.start||dayKey(new Date(T.start))===k)return;
- open('<h2>¿Cómo estuvo tu día?</h2><p>Una pregunta rápida para la prueba.</p>'+facesHtml('day')+'<div class="acts"><button id="aSkip">Ahora no</button></div>',box=>{
+ open('<h2>¿Cómo estuvo tu día?</h2><p>Del 1 al 5. Una sola pregunta.</p>'+facesHtml('day')+'<div class="acts"><button id="aSkip">Ahora no</button></div>',box=>{
   pick(box,'.faces button',v=>{T.checkins[k]=Number(v);save();setTimeout(()=>{close();maybeSurvey()},200)});
   $('aSkip').onclick=()=>{T.checkins[k]=0;save();close()};
  });
@@ -119,7 +120,7 @@ function maybeSurvey(){if(surveyDue()&&Date.now()-T.lastSurveyAsk>864e5){T.lastS
 function survey(){
  const a=Object.assign({},T.survey||{});
  const q=SURVEY.map(s=>'<div class="q"><p>'+esc(s.t)+'</p>'+(s.type==='faces'?facesHtml(s.id,a[s.id]):s.type==='opts'?'<div class="opts" data-q="'+s.id+'">'+s.o.map(o=>'<button data-v="'+esc(o)+'" aria-pressed="'+(a[s.id]===o)+'">'+esc(o)+'</button>').join('')+'</div>':'<textarea id="aTxt" maxlength="400">'+esc(a.texto||'')+'</textarea>')+'</div>').join('');
- open('<h2>Encuesta de la prueba</h2><p>Son 7 preguntas, tardas un minuto.</p>'+q+'<p id="aWarn"></p><div class="acts"><button class="go" id="aSend">Guardar respuestas</button><button id="aLater">Después</button></div>',box=>{
+ open('<h2>Encuesta de la prueba</h2><p>Son 8 preguntas, tardas un minuto.</p>'+q+'<p id="aWarn"></p><div class="acts"><button class="go" id="aSend">Guardar respuestas</button><button id="aLater">Después</button></div>',box=>{
   box.querySelectorAll('[data-q]').forEach(g=>pick(g,'button',v=>{a[g.dataset.q]=g.classList.contains('faces')?Number(v):v}));
   $('aLater').onclick=close;
   $('aSend').onclick=()=>{a.texto=($('aTxt').value||'').trim();const miss=SURVEY.filter(s=>s.type!=='text'&&a[s.id]==null).length;
@@ -139,7 +140,7 @@ function summary(){
   'Respiraciones: '+ss.length+' · ánimo antes (1-5): '+avgPre+' · después: '+(Object.entries(post).map(([k,v])=>k+' '+v).join(', ')||'-'),
   'Ánimo del día (1-5): '+avgCk+' en '+ck.length+' días',
   'Juego: compañero '+(g.type||'-')+' · mundo '+(g.world||'-')+' · gotas '+(g.drops||0)+' · días con calma '+((g.days||[]).length),
-  sv?'Encuesta: relaja '+sv.relaja+' · fácil '+sv.facil+' · le gusta '+sv.gusta+' · recomienda '+sv.recomienda+' · favorito '+sv.favorito+' · reloj '+sv.reloj+(sv.texto?' · comentario: '+sv.texto.replace(/\s+/g,' '):''):'Encuesta: pendiente',
+  sv?'Encuesta: relaja '+sv.relaja+' · fácil '+sv.facil+' · le gusta '+sv.gusta+' · recomienda '+sv.recomienda+' · favorito '+sv.favorito+' · reloj '+sv.reloj+' · tono '+(sv.serio||'-')+(sv.texto?' · comentario: '+sv.texto.replace(/\s+/g,' '):''):'Encuesta: pendiente',
   'Versión '+VERSION];
  const data={c:T.code,a:T.age,s:T.start,d:usedDays(),m:mins,i:!!(T.installed||standalone()),n:ss.length,pre:avgPre,post,ck:avgCk,ckn:ck.length,pet:g.type,w:g.world,g:g.drops,sv,v:VERSION};
  return lines.join('\n')+'\n#datos '+btoa(unescape(encodeURIComponent(JSON.stringify(data))));

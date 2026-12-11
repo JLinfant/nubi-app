@@ -24,7 +24,7 @@ button{font:inherit;border:1px solid var(--ink);background:var(--ink);color:var(
 <div class="k" id="k"></div><div class="t" id="t"></div>
 </div>
 <script>
-const AGES=['9-12','13-17','18+'];let rows=[];
+const AGES=['12','13-17','18+'];let rows=[];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const avg=a=>{a=a.filter(x=>typeof x==='number'&&!isNaN(x));return a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'-'};
 document.getElementById('go').onclick=()=>{
@@ -34,9 +34,9 @@ document.getElementById('go').onclick=()=>{
  const tranq=rows.reduce((x,r)=>x+((r.post||{}).Tranquilo||0)+((r.post||{}).Contento||0),0),tot=rows.reduce((x,r)=>x+(r.n||0),0);
  const K=[[rows.length,'testers'],[avg(rows.map(r=>r.d)),'días de uso promedio'],[avg(rows.map(r=>r.m)),'minutos promedio'],[tot,'respiraciones en total'],[tot?Math.round(100*tranq/tot)+'%':'-','salen tranquilos o contentos'],[avg(rows.map(r=>parseFloat(r.pre))),'ánimo antes de respirar (1-5)'],[avg(num('relaja')),'"me ayudó a relajarme" (1-5)'],[pct('recomienda','Sí'),'lo recomendaría'],[sv.length+' de '+rows.length,'contestaron la encuesta']];
  document.getElementById('k').innerHTML=K.map(([b,s])=>'<div><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
- const H=['Código','Edad','Inicio','Días','Min','Instalada','Respiraciones','Ánimo antes','Después','Ánimo del día','Compañero','Gotas','Relaja','Fácil','Le gusta','Recomienda','Favorito','Reloj','Comentario'];
- const R=r=>[r.c,AGES[r.a]??'-',(r.s||'').slice(0,10),r.d,r.m,r.i?'sí':'no',r.n,r.pre,Object.entries(r.post||{}).map(([k,v])=>k+' '+v).join(', '),r.ck,r.pet,r.g,...(r.sv?[r.sv.relaja,r.sv.facil,r.sv.gusta,r.sv.recomienda,r.sv.favorito,r.sv.reloj,r.sv.texto]:['','','','','','',''])];
- document.getElementById('t').innerHTML=rows.length?'<table><tr>'+H.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+R(r).map((v,i)=>'<td'+(i===18?' class="c"':'')+'>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>':'<p>No encontré resultados. Revisa que el texto pegado incluya la línea que empieza con #datos.</p>';
+ const H=['Código','Edad','Inicio','Días','Min','Instalada','Respiraciones','Ánimo antes','Después','Ánimo del día','Compañero','Gotas','Relaja','Fácil','Le gusta','Recomienda','Favorito','Reloj','Tono','Comentario'];
+ const R=r=>[r.c,AGES[r.a]??'-',(r.s||'').slice(0,10),r.d,r.m,r.i?'sí':'no',r.n,r.pre,Object.entries(r.post||{}).map(([k,v])=>k+' '+v).join(', '),r.ck,r.pet,r.g,...(r.sv?[r.sv.relaja,r.sv.facil,r.sv.gusta,r.sv.recomienda,r.sv.favorito,r.sv.reloj,r.sv.serio,r.sv.texto]:['','','','','','','',''])];
+ document.getElementById('t').innerHTML=rows.length?'<table><tr>'+H.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+R(r).map((v,i)=>'<td'+(i===19?' class="c"':'')+'>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>':'<p>No encontré resultados. Revisa que el texto pegado incluya la línea que empieza con #datos.</p>';
  const c=document.getElementById('csv');c.disabled=!rows.length;
  c.onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const s='﻿'+[H,...rows.map(R)].map(l=>l.map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='nubi-resultados.csv';a.click()};
 };

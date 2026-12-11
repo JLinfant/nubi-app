@@ -8,4 +8,4 @@ App web instalable de Nubi para la primera ronda de pruebas (15 a 20 personas).
   `python3 build.py ../nubi/index.html dist`
 - `dist/` lo que se publica (GitHub Pages).
 
-Privacidad (público 9+): no se pide nombre, correo ni ubicación; un código aleatorio identifica al tester; todo se guarda en el teléfono y el tester comparte su resumen a mano. Para 9 a 12 años se pide que un adulto acepte.
+Privacidad (público 12+): no se pide nombre, correo ni ubicación; un código aleatorio identifica al tester; todo se guarda en el teléfono y el tester comparte su resumen a mano. Para menores de 18 se pide que la madre, el padre o el tutor acepte (a los 12 años aplica COPPA en EE. UU.).

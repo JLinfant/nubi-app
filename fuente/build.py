@@ -17,10 +17,9 @@ html = re.sub(r'<title>.*?</title>', '<title>Nubi</title>', html)
 html = html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',
  '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
  '<meta name="description" content="Un compañero de tela que te acompaña a respirar y relajarte unos minutos al día.">\n'
- '<meta name="theme-color" content="#eee8dc" media="(prefers-color-scheme: light)">\n'
- '<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">\n'
+ '<meta name="theme-color" content="#141312">\n'
  '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
- '<meta name="apple-mobile-web-app-title" content="Nubi">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
+ '<meta name="apple-mobile-web-app-title" content="Nubi">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n'
  '<meta name="robots" content="noindex">\n'
  '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">')
 assert 'manifest.webmanifest' in html, 'no encontré el viewport del prototipo'
