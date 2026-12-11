@@ -30,9 +30,6 @@ const game=()=>{try{return JSON.parse(localStorage.getItem(GAME_KEY)||'null')||{
 function toast(t){const el=$('toastA');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 
 /* ---------- barra superior y contenedores ---------- */
-const top=document.createElement('div');top.id='topbar';
-top.innerHTML='<b>Nubi</b><button id="aTest" aria-label="Pruebas: tu código, encuesta y resultados">Pruebas<span class="dot" id="aDot" hidden></span></button>';
-document.querySelector('main').parentElement.before(top);
 const sheet=document.createElement('div');sheet.className='sheet';sheet.id='aSheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
 sheet.innerHTML='<div id="aBox"></div>';document.body.append(sheet);
 const tst=document.createElement('div');tst.id='toastA';tst.setAttribute('role','status');document.body.append(tst);
@@ -189,10 +186,12 @@ function panel(){
   if($('aSurv'))$('aSurv').onclick=survey;if($('aInst'))$('aInst').onclick=()=>installTip(true);
   if($('aNot'))$('aNot').onclick=async()=>{const r=await Notification.requestPermission();toast(r==='granted'?'Listo, te avisaremos si Nubi está abierta en segundo plano':'Sin avisos. Puedes usar el calendario');panel()};
  });
- $('aDot').hidden=true;
+ 
 }
-$('aTest').onclick=panel;
-function dot(){$('aDot').hidden=!(surveyDue())}
+/* En teléfono la barra superior se oculta: "Prueba" vive como una pestaña más */
+function addTab(){const t=$('tabs');if(!t||t.querySelector('#aTab'))return;const b=document.createElement('button');b.id='aTab';b.type='button';b.textContent='Prueba';b.setAttribute('aria-label','Prueba: tu código, encuesta y resultados');b.addEventListener('click',e=>{e.stopPropagation();panel()});t.append(b);dot()}
+if($('tabs')){new MutationObserver(addTab).observe($('tabs'),{childList:true});addTab()}
+function dot(){const b=$('aTab');if(b)b.textContent=surveyDue()?'Prueba •':'Prueba'}
 
 /* ---------- arranque ---------- */
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
