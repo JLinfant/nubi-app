@@ -1050,7 +1050,7 @@ function roomTallerA(){let g='<rect x="-60" y="-200" width="420" height="900" fi
  g+='<g id="rpet">'+petIn(100,450,.62,false)+'</g>';return g}
 function roomPescaA(ts){let g='<rect x="-60" y="-200" width="420" height="900" fill="#2b2f36"/>'+bgR('int_lago');
  if(isNight())g+='<rect x="-60" y="-200" width="420" height="900" fill="#0c1426" opacity=".4"/><circle cx="230" cy="60" r="12" fill="#efe6c8"/>';
- g+='<g id="rpet">'+petIn(118,478,.5,false,'brisa_lado')+'</g><g id="rrod"></g>';
+ g+='<g id="rpet">'+petIn(104,528,1.02,false,'brisa_lado')+'</g><g id="rrod"></g>';
  return g}
 function roomCabana(){if(ART())return roomCabanaA();const H=S.hut,O='#2e241d',A=H.style==='moderna',D=H.deco||[],P=H.prot||[],c=H.col,wood=H.wall==='piedra'?'#8d8478':'#7a5a40',dk=mix(wood,'#000000',.3);
  let g='<defs><radialGradient id="rfg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb45a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs>';
@@ -1116,7 +1116,7 @@ const FISH=[
 const RAR=['','Común','Poco común','Raro','Leyenda'];
 let FZ=null;
 function fzW(){return $('dev').classList.contains('watch')}
-function FG(){const A=ART();return A?{hx:130,hy:432,tx:198,ty:326,bx:p=>150+(p-.5)*30,by:p=>304-44*p,nx:150,ny:306,y0:256,y1:300,x0:30,x1:270}:{hx:128,hy:356,tx:176,ty:300,bx:p=>196+56*p,by:p=>360-90*p,nx:160,ny:370,y0:262,y1:380,x0:150,x1:290}}
+function FG(){const A=ART();return A?{hx:124,hy:446,L:128,fx:104,fy:528,tx:198,ty:326,bx:p=>150+(p-.5)*30,by:p=>304-44*p,nx:150,ny:306,y0:256,y1:300,x0:30,x1:270}:{hx:128,hy:356,L:80,fx:110,fy:396,tx:176,ty:300,bx:p=>196+56*p,by:p=>360-90*p,nx:160,ny:370,y0:262,y1:380,x0:150,x1:290}}
 function fishSvg(F,sz){const [a,b]=F.c,L=F.long?1.5:1,O='#2e241d';let s='<svg viewBox="-60 -34 120 68" style="width:'+(sz||120)+'px;height:'+((sz||120)*.57).toFixed(0)+'px;display:block;margin:0 auto"><g stroke="'+O+'" stroke-width="2" stroke-linejoin="round">';
  s+='<path d="M'+(34*L)+' 0L'+(52*L)+' -18L'+(48*L)+' 0L'+(52*L)+' 18Z" fill="'+b+'"/>';
  s+='<path d="M-44 0Q-30 -26 0 -24Q'+(30*L)+' -22 '+(38*L)+' 0Q'+(30*L)+' 22 0 24Q-30 26 -44 0Z" fill="'+a+'"/>';
@@ -1147,7 +1147,7 @@ function fzStep(dt,ts){if(!FZ)fzNew();const Z=FZ,G=FG(),W=fzW();Z.t+=dt;if(Z.msg
  Z.rip=Z.rip.filter(r=>(r.l-=dt)>0);Z.spl=Z.spl.filter(p=>{p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;return p.l>0});
  const splash=(x,y,n)=>{for(let i=0;i<n;i++)Z.spl.push({x,y,vx:rnd(-30,30),vy:rnd(-70,-30),l:rnd(.4,.7)});Z.rip.push({x,y,l:1})};
  if(Z.ph==='charge'){Z.p=.5-.5*Math.cos(Z.t*2.6)}
- else if(Z.ph==='fly'){const k=Math.min(1,Z.t/.65);Z.bx=G.tx+(Z.tx-G.tx)*k;Z.by=G.ty+(Z.ty-G.ty)*k-Math.sin(k*Math.PI)*(40+30*Z.p);if(k>=1){Z.bx=Z.tx;Z.by=Z.ty;splash(Z.bx,Z.by,6);fzShadows();Z.miss=0;Z.wt=rnd(1.2,2.6);fzPh('wait');fzSay('Respira mientras esperas…',3)}}
+ else if(Z.ph==='fly'){const k=Math.min(1,Z.t/.65);const sx=G.hx+40,sy=G.hy-120;Z.bx=sx+(Z.tx-sx)*k;Z.by=sy+(Z.ty-sy)*k-Math.sin(k*Math.PI)*(50+40*Z.p);if(k>=1){Z.bx=Z.tx;Z.by=Z.ty;splash(Z.bx,Z.by,6);fzShadows();Z.miss=0;Z.wt=rnd(1.2,2.6);fzPh('wait');fzSay('Respira mientras esperas…',3)}}
  if(Z.ph==='wait'||Z.ph==='nibble'||Z.ph==='bite'){
   Z.sh.forEach(s=>{if(s===Z.ap)return;s.t-=dt;if(s.flee){s.flee-=dt;s.a=Math.max(0,s.a-dt);}else s.a=Math.min(.38,s.a+dt*.4);if(s.t<=0){s.t=rnd(1.5,3.5);s.vx=rnd(-10,10);s.vy=rnd(-2.5,2.5)}s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.x<G.x0||s.x>G.x1)s.vx*=-1;if(s.y<G.y0||s.y>G.y1)s.vy*=-1;s.x=Math.max(G.x0,Math.min(G.x1,s.x));s.y=Math.max(G.y0,Math.min(G.y1,s.y))});
   Z.sh=Z.sh.filter(s=>!(s.flee!==undefined&&s.flee<=0&&s.a<=0));while(Z.sh.length<2)Z.sh.push({x:Math.random()<.5?G.x0:G.x1,y:rnd(G.y0+4,G.y1-4),vx:rnd(-8,8),vy:0,a:0,t:2});
@@ -1170,9 +1170,23 @@ function fzStep(dt,ts){if(!FZ)fzNew();const Z=FZ,G=FG(),W=fzW();Z.t+=dt;if(Z.msg
 function fzDraw(ts){const e=document.getElementById('rrod');if(!e)return;const Z=FZ,G=FG();let o='';
  Z.sh.forEach(s=>{if(s.a<=.01)return;const f=s.vx>=0?1:-1;o+='<g transform="translate('+s.x.toFixed(1)+' '+s.y.toFixed(1)+') scale('+f+' .5)" opacity="'+s.a.toFixed(2)+'"><ellipse rx="11" ry="5" fill="#0e1418"/><path d="M-10 0l-7 -5v10z" fill="#0e1418"/></g>'});
  Z.rip.forEach(r=>{const k=1-r.l;o+='<ellipse cx="'+r.x.toFixed(1)+'" cy="'+(r.y+2).toFixed(1)+'" rx="'+(4+k*16).toFixed(1)+'" ry="'+(1.5+k*5).toFixed(1)+'" fill="none" stroke="#dfe8ea" stroke-width="1" opacity="'+(r.l*.8).toFixed(2)+'"/>'});
- const T=Z.ph==='reel'?Z.T:0,bend=T*28,tx=G.tx+bend*.55,ty=G.ty+bend;
- let rod='<path d="M'+G.hx+' '+G.hy+'Q'+((G.hx+tx)/2-bend*.2).toFixed(1)+' '+((G.hy+ty)/2-12+bend*.4).toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+'" stroke="#2e241d" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M'+G.hx+' '+G.hy+'Q'+((G.hx+tx)/2-bend*.2).toFixed(1)+' '+((G.hy+ty)/2-12+bend*.4).toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+'" stroke="#8a6448" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="'+(G.hx+6)+'" cy="'+(G.hy-8)+'" r="4" fill="#c8a272" stroke="#2e241d" stroke-width="1.2"/>';
- if(Z.ph==='idle'||Z.ph==='charge'||Z.ph==='catch'){o+=rod+'<path d="M'+tx.toFixed(1)+' '+ty.toFixed(1)+'v26" stroke="#e6dfd3" stroke-width="1" opacity=".7"/><circle cx="'+tx.toFixed(1)+'" cy="'+(ty+30).toFixed(1)+'" r="3.4" fill="#c9604a" stroke="#2e241d" stroke-width="1"/>'}
+ const T=Z.ph==='reel'?Z.T:0,ph=Z.ph,tt=Z.t;let th=55+Math.sin(ts/900)*2.5;
+ if(ph==='charge')th=58+Z.p*52+Math.sin(ts/60)*Z.p*1.5;
+ else if(ph==='fly'){const k=Math.min(1,tt/.22);th=k<1?110-k*78:32+Math.min(1,(tt-.22)/.4)*20}
+ else if(ph==='wait')th=52+Math.sin(ts/1000*Math.PI/2)*3;
+ else if(ph==='nibble')th=52-(Z.dip>0?Z.dip*14:0);
+ else if(ph==='bite')th=40+Math.sin(ts/40)*3;
+ else if(ph==='reel')th=58+T*16+(Z.burst>0?Math.sin(ts/35)*4:0)-(Z.hold?0:4);
+ else if(ph==='catch')th=78;
+ const R=th*Math.PI/180,tx=G.hx+Math.cos(R)*G.L,ty=G.hy-Math.sin(R)*G.L;
+ const bend=(ph==='reel'?T*34:ph==='bite'?20:ph==='nibble'&&Z.dip>0?8:ph==='wait'?3:0),mx=(G.hx+tx)/2,my=(G.hy+ty)/2,px=Math.sin(R),py=Math.cos(R),cx=mx+px*bend,cy=my+py*bend;
+ const rp='M'+G.hx+' '+G.hy+'Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1);
+ const spin=(Z.hold&&ph==='reel')?ts/60:ph==='charge'?-ts/200:0;
+ let rod='<path d="'+rp+'" stroke="#2e241d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="'+rp+'" stroke="#8a6448" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="'+rp+'" stroke="#c8a272" stroke-width=".8" fill="none" stroke-dasharray="4 6"/>';
+ rod+='<g transform="translate('+(G.hx+Math.cos(R)*14).toFixed(1)+' '+(G.hy-Math.sin(R)*14+5).toFixed(1)+')"><circle r="5.5" fill="#c8a272" stroke="#2e241d" stroke-width="1.4"/><path d="M0 0L'+(Math.cos(spin)*7).toFixed(1)+' '+(Math.sin(spin)*7).toFixed(1)+'" stroke="#2e241d" stroke-width="1.8" stroke-linecap="round"/><circle cx="'+(Math.cos(spin)*7).toFixed(1)+'" cy="'+(Math.sin(spin)*7).toFixed(1)+'" r="1.8" fill="#efe6d6" stroke="#2e241d" stroke-width=".8"/></g>';
+ {const pe=document.getElementById('rpet');if(pe&&!TR){let lean=0,hy=0;if(ph==='charge')lean=-5*Z.p;else if(ph==='fly')lean=tt<.25?6:2;else if(ph==='reel')lean=-4-T*5+(Z.burst>0?Math.sin(ts/40)*1.6:0);else if(ph==='bite')lean=3;else if(ph==='catch'){hy=-Math.abs(Math.sin(tt*7))*8*Math.max(0,1-tt/1.2);lean=-2}else lean=Math.sin(ts/1000*Math.PI/2)*.8;
+  pe.setAttribute('transform','translate(0 '+hy.toFixed(1)+') rotate('+lean.toFixed(2)+' '+G.fx+' '+G.fy+')')}}
+ if(Z.ph==='idle'||Z.ph==='charge'||Z.ph==='catch'){{const sw=Math.sin(ts/500)*4+(ph==='charge'?-Z.p*10:0),ex=tx+sw,ey=ty+30;o+=rod+'<path d="M'+tx.toFixed(1)+' '+ty.toFixed(1)+'Q'+tx.toFixed(1)+' '+(ty+16)+' '+ex.toFixed(1)+' '+ey.toFixed(1)+'" stroke="#e6dfd3" stroke-width="1" fill="none" opacity=".8"/><circle cx="'+ex.toFixed(1)+'" cy="'+(ey+3).toFixed(1)+'" r="3.6" fill="#c9604a" stroke="#2e241d" stroke-width="1"/>'}}
  else{const dip=Z.ph==='bite'?7+Math.sin(ts/45)*2:Z.dip>0?3:Z.ph==='reel'?2+Math.sin(ts/70)*1.5:Math.sin(ts/(Z.ph==='wait'?640:400))*1.4,by=Z.by+dip,sag=Z.ph==='reel'?(1-Z.T)*26:22,lc=Z.ph==='reel'&&Z.T>Z.hi?(Z.T>.9?'#e0624a':'#e2b23a'):'#e6dfd3';
   o+=rod+'<path d="M'+tx.toFixed(1)+' '+ty.toFixed(1)+'Q'+((tx+Z.bx)/2).toFixed(1)+' '+(Math.max(ty,by)+sag).toFixed(1)+' '+Z.bx.toFixed(1)+' '+by.toFixed(1)+'" stroke="'+lc+'" stroke-width="'+(Z.ph==='reel'?1.4:1)+'" fill="none" opacity=".9"/>';
   if(Z.ph==='bite'||Z.ph==='reel')o+='<ellipse cx="'+Z.bx.toFixed(1)+'" cy="'+(Z.by+5).toFixed(1)+'" rx="'+(9+Math.sin(ts/70)*3).toFixed(1)+'" ry="3" fill="none" stroke="#dfe8ea" stroke-width="1.3" opacity=".8"/>';
@@ -1920,7 +1934,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.11-22dd73';
+const VERSION='2026.12.11-f84e14';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
