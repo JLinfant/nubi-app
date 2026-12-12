@@ -32,6 +32,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24
 #dev.watch{max-width:250px;aspect-ratio:41/49;border-radius:58px;border-width:10px}
 #scene{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #scene svg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:saturate(.62) contrast(1.08) brightness(.92)}
+#scene svg svg{filter:none}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:8px;padding:14px 18px;font-size:14px;color:#ece6da;text-shadow:0 1px 3px #000;opacity:.6;pointer-events:none}
 #hud.dark{color:#ececec}
 #msg{position:absolute;left:0;right:0;top:max(12%,112px);text-align:center;font-weight:500;font-size:clamp(18px,3.2vw,22px);line-height:1.2;color:#f1ebe0;padding:0 20px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
@@ -1053,7 +1054,7 @@ function ivVap(id,x,y,sc){const m=IVM.vapor;return '<svg class="iv" id="'+id+'" 
 function roomCabanaA(){let g='<defs><radialGradient id="rfg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb45a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><rect x="-60" y="-200" width="420" height="900" fill="#3a2416"/>';
  const T='<g transform="translate(14 -40) scale(.30222 .30151)">';
  g+=bgR('int_cabana')+T+ivLayer('L_',true)+'</g>';
- g+='<g id="cabOffG" opacity="'+((S.cab&&S.cab.fuel>0)?0:1)+'">'+bgR('int_cabana_apagada')+T+ivLayer('O_',false)+'</g>';
+ g+='<g id="cabOffG" opacity="'+((S.cab&&S.cab.fuel>0)?0:1)+'">'+bgR('int_cabana_apagada')+T+ivLayer('O_',false)+'</g></g>';
  g+=T+ivVap('iv_vap',484,846,.45)+ivVap('iv_vap2',656,894,.4)+'</g>';
  g+='<circle id="rglow" cx="167" cy="244" r="46" fill="url(#rfg)"/>';
  g+='<rect id="cabdark" x="-60" y="-200" width="420" height="900" fill="#0c1222" opacity="0"/>';g+=hsR('cama',38,236,80,44)+hsR('fuego',144,222,46,48)+hsR('mesa',194,244,66,32)+hsR('ventana',94,184,44,40)+hsR('despensa',202,194,50,40)+'<g id="cabfx"></g>';
@@ -1315,7 +1316,7 @@ function rodDraw(ts){const e=document.getElementById('rrod');if(!e)return;const 
 const ROOMS={cabana:{t:'Tu cabaña',d:()=>(S.inHut&&isNight()?'Aquí nada puede entrar. ':'')+'Toca el fogón, la cama, la mesa o la despensa',draw:roomCabana,btn:()=>[['fuego','Fogón'],['mesa','Comer'],['cama',S.sleep?'Despertar':'Cama'],['despensa','Despensa'],['ventana','Ventana'],['platicar','Platicar con '+S.name],['obra','Decorar']]},
  taller:{t:'Taller del Pueblo',d:()=>'Ceiba, la carpintera, trabaja aquí. Tócala para hablar',draw:roomTaller,btn:()=>dlg?[]:[['npc','Hablar con Ceiba']]},
  pesca:{t:'Estanque',d:()=>'Lanza, espera el hundido y cuida el hilo',draw:roomPesca,btn:()=>{const p=FZ?FZ.ph:'idle';return [['fish',{idle:'Mantén para lanzar',charge:'Suelta para lanzar',fly:'…',wait:'Esperando…',nibble:'Esperando…',bite:'¡Jala!',reel:'Mantén para enrollar',catch:'¡Atrapado!'}[p]],['bitacora','Bitácora']]}}};
-function enterRoom(k){room=k;rf=null;closeDlg();if(k==='taller'){st('taller',1);npc={a:0,ph:0,say:'¡Pasa, pasa!',sayT:2.5,craft:0,fx:[],fly:null,face:0}}if(k==='cabana'){S.inHut=true;CW=null;cabMenu=null;cabAct=null;cab()}if(k==='pesca'){rfCount=0;fzNew();const W=regAt(S.mx,S.my);ROOMS.pesca.t='Estanque · '+(W?W.name:'')}walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;fishS=null;
+function enterRoom(k){room=k;rf=null;closeDlg();if(k==='taller'){st('taller',1);npc={a:0,ph:0,say:'¡Pasa, pasa!',sayT:2.5,craft:0,fx:[],fly:null,face:0}}if(k==='cabana'){S.inHut=true;CW={cur:{x:150,y:430,k:.85}};cabMenu=null;cabAct=null;cab()}if(k==='pesca'){rfCount=0;fzNew();const W=regAt(S.mx,S.my);ROOMS.pesca.t='Estanque · '+(W?W.name:'')}walkDir=0;walkY=0;jy.on=false;mvel=[0,0];mTgt=null;fishS=null;
  $('room').classList.add('on');$('dev').classList.add('inroom');drawRoom();save()}
 function exitRoom(){closeDlg();FZ=null;cabMenu=null;{const m=document.getElementById('cabm');if(m)m.style.display='none'}{const u=document.getElementById('fui');if(u)u.style.display='none'}if(room==='cabana'){S.inHut=false;S.sleep=false;sleepBtn()}room=null;rf=null;$('room').classList.remove('on');$('dev').classList.remove('inroom');mNear=null;save();say(...idleMsg())}
 function drawRoom(){if(!room)return;const R=ROOMS[room];$('room').style.background={cabana:'#5e4330',taller:'#6e5a46',pesca:'#2f4650'}[room];$('rsvg').innerHTML=R.draw(performance.now());$('rtitle').innerHTML=R.t+'<small>'+R.d()+'</small>';
@@ -1999,6 +2000,7 @@ $('vPhone').onclick=()=>view(false);$('vWatch').onclick=()=>view(true);
 /* ---------- loop ---------- */
 let lt=0,acc=0,decT=0;
 function loop(ts){
+ requestAnimationFrame(loop);
  const dt=Math.min(.05,(ts-(lt||ts))/1000);lt=ts;transStep(dt);if(room)roomPetAnim(ts);if(dlg&&!dlg.think&&dlg.n<dlg.t.length){const b0=Math.floor(dlg.n);dlg.n+=dt*48;if(Math.floor(dlg.n)!==b0)drawDlg()}if(vm==='mapa'&&!room&&S)npcMapStep(dt,ts);if(S&&S.surv)survStep(dt);
  if(game){game.t+=dt;game.step(dt);if(game)$('game').innerHTML=game.draw()}
  const busy=game||$('pick').classList.contains('on')||$('moods').classList.contains('on')||$('sense').classList.contains('on');
@@ -2016,7 +2018,6 @@ function loop(ts){
  stepFx(dt);weatherFx(dt);if(!reduce){const c=$('cloud');c.style.transform='translateY('+(Math.sin(ts/600)*2.5).toFixed(1)+'px)';c.style.filter=S.pulse>100?'drop-shadow(0 0 8px #c98a5a)':''}
  acc+=dt;if(acc>1){acc=0;const d=new Date();$('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())}
  decT+=dt;if(decT>60){decT=0;if(S.sleep)give('energia',2);else{give('calma',-.5);give('energia',-.5);give('alegria',-.5)}drawPet();drawWorld();save();renderNeeds()}
- requestAnimationFrame(loop);
 }
 function cam(){const c=S.px-150;$('l1').setAttribute('transform','translate('+(-c*.3).toFixed(1)+' 0)');$('l2').setAttribute('transform','translate('+(-c*.5).toFixed(1)+' 0)');$('mid').setAttribute('transform','translate('+(-c*.72).toFixed(1)+' 0)');$('gnd').setAttribute('transform','translate('+(-c).toFixed(1)+' 0)');$('fore').setAttribute('transform','translate('+(-c*1.25).toFixed(1)+' 0)')}
 function explore(){
