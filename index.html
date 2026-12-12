@@ -1300,7 +1300,7 @@ function cabDo(c){const C=cab(),I=inv();let [a,b]=c.split(':');
  else if(a==='w_breath'){cabMenu=null;try{startGame('breath')}catch(e){give('calma',8);cabSay('Respiraste junto a la ventana','',3)}}
  save();if(typeof bagBadge==='function')bagBadge();drawRoom();drawCabMenu()}
 let cabFxL=[],cabDust=[],cabRip=[],cabStepT=0;const CABC={cama:[78,258],fuego:[167,246],mesa:[227,260],despensa:[227,214],ventana:[116,203]};function cabFx(k){for(let i=0;i<(k==='spark'?10:6);i++)cabFxL.push({k,x:167+rnd(-8,8),y:246,vx:rnd(-14,14),vy:rnd(-50,-25),l:rnd(.6,1.2)})}
-function cabStep(dt,ts){const C=cab();if(cabTbl.k&&cabTbl.k!=='vacia'){cabTbl.t-=dt;if(cabTbl.t<=0)cabTbl={k:'vacia',t:0}}if(C.fuel>0)C.fuel=Math.max(0,C.fuel-dt*.18);if(C.pot&&C.fuel>0){C.pot.t=Math.min(C.pot.d,C.pot.t+dt);if(C.pot.t>=C.pot.d&&!C.pot.done){C.pot.done=1;cabSay('¡Ya está listo!','Toca el fogón para sacarlo',3);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}if(cabMenu==='fuego')drawCabMenu()}}
+function cabStep(dt,ts){const C=cab();if(!CW)CW={cur:{x:150,y:430,k:.85}};if(cabTbl.k&&cabTbl.k!=='vacia'){cabTbl.t-=dt;if(cabTbl.t<=0)cabTbl={k:'vacia',t:0}}if(C.fuel>0)C.fuel=Math.max(0,C.fuel-dt*.18);if(C.pot&&C.fuel>0){C.pot.t=Math.min(C.pot.d,C.pot.t+dt);if(C.pot.t>=C.pot.d&&!C.pot.done){C.pot.done=1;cabSay('¡Ya está listo!','Toca el fogón para sacarlo',3);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}if(cabMenu==='fuego')drawCabMenu()}}
  if(cabAct){cabAct.t-=dt;if(cabAct.k==='warm'){give('calma',dt*1.6);S.surv.salud=Math.min(100,S.surv.salud+dt*.8)}if(cabAct.t<=0){if(cabAct.k==='nap'){S.sleep=false;S.surv.salud=Math.min(100,S.surv.salud+15);give('energia',20);cabSay('¡Qué buena siesta!','+15 salud · +20 energía',3);st('siesta',1);sleepBtn();drawRoom()}else if(cabAct.k==='warm')cabSay('Ya entraste en calor','+calma · +salud',2.5);cabAct=null}}
  cabPetStep(dt,ts);if(cabMenu==='fuego'&&C.pot&&!C.pot.done){cabMenu.rt=(cabMenu.rt||0);if((ts/500|0)!==cabMenuT){cabMenuT=ts/500|0;drawCabMenu()}}
  const fx=document.getElementById('cabfx');if(fx){cabFxL=cabFxL.filter(p=>{p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.l>0});let h='';
@@ -2080,7 +2080,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
    Todo se guarda solo en este teléfono. No pide nombre, correo ni ubicación.
    El tester comparte sus resultados a mano con el botón "Enviar resultados". */
 (()=>{
-const VERSION='2026.12.12-55c062';
+const VERSION='2026.12.12-1e3a2a';
 const GAME_KEY='nubi-v2';
 const KEY='nubi-pruebas-v1';
 const $=id=>document.getElementById(id);
