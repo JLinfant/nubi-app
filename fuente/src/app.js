@@ -168,6 +168,31 @@ function tick(){
 }
 setInterval(tick,20000);
 
+/* ---------- reporte de errores ---------- */
+const ERRS=[];
+addEventListener('error',e=>{ERRS.push((e.message||'error')+' @'+((e.filename||'').split('/').pop())+':'+(e.lineno||''));if(ERRS.length>5)ERRS.shift()});
+addEventListener('unhandledrejection',e=>{ERRS.push('promesa: '+String(e.reason&&e.reason.message||e.reason).slice(0,120));if(ERRS.length>5)ERRS.shift()});
+function bugReport(){
+ const kinds=['Se traba o falla','Se ve mal','No se entiende','Otra cosa'];let kind=0;
+ open('<h2>Reportar un error</h2><p>Cuéntanos qué pasó. Se agregan solos tu código anónimo, la versión y el tipo de teléfono.</p>'+
+  '<div class="opts" id="bKind">'+kinds.map((k,i)=>'<button type="button" data-v="'+i+'"'+(i==0?' aria-pressed="true"':'')+'>'+k+'</button>').join('')+'</div>'+
+  '<textarea id="bTxt" maxlength="800" placeholder="¿Qué estabas haciendo y qué pasó?"></textarea>'+
+  '<div class="acts"><button class="go" id="bSend">Enviar reporte</button><button id="bX">Cancelar</button></div>',box=>{
+  pick(box,'#bKind button',v=>{kind=Number(v)});
+  $('bX').onclick=close;
+  $('bSend').onclick=async()=>{
+   const g=game(),txt=($('bTxt').value||'').trim();
+   if(!txt){toast('Escribe qué pasó, aunque sea una línea');return}
+   const body=['REPORTE DE ERROR · '+T.code,'Tipo: '+kinds[kind],'Qué pasó: '+txt.replace(/\s+/g,' '),
+    'Versión: '+VERSION,'Pantalla: '+innerWidth+'x'+innerHeight+' · '+(standalone()?'instalada':'navegador'),
+    'Mundo: '+(g.world||'-')+' · compañero: '+(g.type||'-'),'Errores recientes: '+(ERRS.join(' | ')||'ninguno'),'Teléfono: '+navigator.userAgent].join('\n');
+   close();
+   try{if(navigator.share){await navigator.share({title:'Reporte de error',text:body});return}}catch(e){if(e&&e.name==='AbortError')return}
+   try{await navigator.clipboard.writeText(body);toast('Copiado. Pégalo en un mensaje a quien te invitó')}catch(e){open('<h2>Copia este texto</h2><textarea readonly style="min-height:220px">'+esc(body)+'</textarea><div class="acts"><button id="aX">Cerrar</button></div>',()=>{$('aX').onclick=close})}
+  };
+ });
+}
+
 /* ---------- panel de pruebas ---------- */
 function panel(){
  flush();const mins=Math.round(Object.values(T.secs).reduce((x,y)=>x+y,0)/60);
@@ -177,12 +202,12 @@ function panel(){
   '<div class="stat"><span>Minutos en Nubi</span><span>'+mins+'</span></div>'+
   '<div class="stat"><span>Veces que respiraste</span><span>'+T.sessions.length+'</span></div>'+
   '<div class="stat"><span>Encuesta</span><span>'+(T.survey?'Contestada':usedDays()>=5?'Lista para contestar':'Se abre en el día 5')+'</span></div>'+
-  '<div class="acts"><button class="go" id="aShare">Enviar resultados</button>'+(T.survey||usedDays()>=5?'<button id="aSurv">'+(T.survey?'Cambiar respuestas':'Contestar encuesta')+'</button>':'')+'</div>'+
+  '<div class="acts"><button class="go" id="aShare">Enviar resultados</button><button id="aBug">Reportar un error</button></div><div class="acts">'+(T.survey||usedDays()>=5?'<button id="aSurv">'+(T.survey?'Cambiar respuestas':'Contestar encuesta')+'</button>':'')+'</div>'+
   '<h3>Recordatorios</h3><p>Agrega tus tres momentos de calma a tu calendario para que te avise aunque Nubi esté cerrada. Las horas se cambian en la pestaña Momentos.</p>'+
   '<div class="acts"><button id="aCal">Agregar a mi calendario</button>'+('Notification' in window&&Notification.permission==='default'?'<button id="aNot">Permitir avisos</button>':'')+'</div>'+
   '<h3>App</h3><div class="acts">'+(standalone()?'':'<button id="aInst">Poner en pantalla de inicio</button>')+'<button id="aX">Cerrar</button></div>'+
   '<p style="margin-top:14px">Versión '+VERSION+'. Tus datos solo están en este teléfono. Si borras Nubi o los datos del navegador, se pierden.</p>',()=>{
-  $('aShare').onclick=share;$('aCal').onclick=ics;$('aX').onclick=close;
+  $('aShare').onclick=share;$('aBug').onclick=bugReport;$('aCal').onclick=ics;$('aX').onclick=close;
   if($('aSurv'))$('aSurv').onclick=survey;if($('aInst'))$('aInst').onclick=()=>installTip(true);
   if($('aNot'))$('aNot').onclick=async()=>{const r=await Notification.requestPermission();toast(r==='granted'?'Listo, te avisaremos si Nubi está abierta en segundo plano':'Sin avisos. Puedes usar el calendario');panel()};
  });
