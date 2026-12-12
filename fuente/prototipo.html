@@ -1660,7 +1660,7 @@ const HUTIN={k:'hutin'},HUTOUT={k:'hutout'},CALMP={k:'calm'};
 function isNight(){const h=new Date().getHours();return S.night||h>=20||h<6}
 function inYard(x,y){const[hx,hy]=hutPos();return S.hut.lvl>=1&&Math.hypot(x-hx,y-hy)<220}
 function mobSvg(k,ts){const O='#3b302a',w=Math.sin(ts/200);
-  if(k==='zorro'&&ART())return '<g transform="translate(0 '+(-Math.abs(Math.sin(ts/140))*2.5).toFixed(1)+')">'+spr('lobo_lado',54,{sh:.5})+'</g>';
+  if(k==='zorro'&&ART())return '<g transform="translate(0 '+(-Math.abs(Math.sin(ts/140))*2.5).toFixed(1)+') scale(-1 1)">'+spr('lobo_lado',54,{sh:.5})+'</g>';
  if(k==='zorro')return '<ellipse rx="22" ry="6" fill="#120d0a" opacity=".3"/><path d="M16 -14Q40 -16 42 -34Q32 -26 20 -24" fill="#6e6a62" stroke="'+O+'" stroke-width="1.6"/><ellipse cy="-18" rx="20" ry="13" fill="#6e6a62" stroke="'+O+'" stroke-width="1.6"/><path d="M-10 -16q8 4 16 0M-6 -24l3 4l3 -4l3 4" stroke="'+O+'" stroke-width="1" fill="none"/><path d="M-10 -6v6M-2 -6v6M8 -6v6M14 -6v6" stroke="'+O+'" stroke-width="3"/><path d="M-30 -30Q-34 -46 -16 -44L-8 -28Z" fill="#6e6a62" stroke="'+O+'" stroke-width="1.6"/><path d="M-26 -44l-2 -14l8 9zM-16 -46l4 -14l4 10z" fill="#6e6a62" stroke="'+O+'" stroke-width="1.4"/><circle cx="-24" cy="-38" r="3" fill="#1a1714" stroke="#c9c4ba"/><circle cx="-14" cy="-38" r="3" fill="#1a1714" stroke="#c9c4ba"/><path d="M-34 -30h12M-32 -33v6M-28 -33v6M-24 -33v6" stroke="'+O+'" stroke-width="1"/>';
  if(k==='ladron')return '<ellipse rx="14" ry="4" fill="#120d0a" opacity=".3"/><path d="M-10 0L-14 -70Q0 -80 14 -70L10 0Z" fill="#1f1c22" stroke="#0d0c0b" stroke-width="1.6"/><path d="M12 -56L34 -40M12 -56L36 -50" stroke="#c9c4ba" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="-56" r="3" fill="none" stroke="#c9c4ba" stroke-width="1.6"/><ellipse cy="-82" rx="10" ry="13" fill="#e6dfd3" stroke="#0d0c0b" stroke-width="1.4"/><path d="M-5 -86h3M2 -86h3M-3 -76q3 2 6 0" stroke="#0d0c0b" stroke-width="1.4"/><path d="M-14 -90Q0 -112 14 -90" fill="#1f1c22" stroke="#0d0c0b"/>';
  return '<g opacity=".85"><path d="M-16 0Q-20 -40 0 -44Q20 -40 16 0q-4 '+(4+w*3).toFixed(1)+' -8 0q-4 '+(4-w*3).toFixed(1)+' -8 0q-4 '+(4+w*3).toFixed(1)+' -8 0q-4 4 -8 0Z" fill="#15131a" stroke="#000" stroke-width="1.5"/><ellipse cx="-6" cy="-28" rx="3" ry="4.5" fill="#2b2825" stroke="#8f877b"/><ellipse cx="6" cy="-28" rx="3" ry="4.5" fill="#2b2825" stroke="#8f877b"/><circle cy="-24" r="22" fill="#7a6aa0" opacity=".2"/></g>';
@@ -1673,9 +1673,9 @@ function mobStep(dt,ts){
  const P=S.hut.prot||[];
  mob=mob.filter(m=>{
   const dx=S.mx-m.x,dy=S.my-m.y,d=Math.hypot(dx,dy);
-  if(m.flee){m.life-=dt;m.x-=dx/d*90*dt;m.y-=dy/d*90*dt;return m.life>0}
+  if(m.flee){m.life-=dt;m.x-=dx/d*90*dt;m.y-=dy/d*90*dt;m.f=dx>0?1:-1;return m.life>0}
   const sp=m.k==='ladron'?62:m.k==='zorro'?52:40;
-  if(d<360&&!S.inHut&&!S.sleep){m.x+=dx/d*sp*dt;m.y+=dy/d*sp*dt;m.f=dx>0?-1:1}else{m.a+=dt*.6;m.x+=Math.cos(m.a)*25*dt;m.y+=Math.sin(m.a)*25*dt}
+  if(d<360&&!S.inHut&&!S.sleep){m.x+=dx/d*sp*dt;m.y+=dy/d*sp*dt;m.f=dx>0?-1:1}else{m.a+=dt*.6;m.x+=Math.cos(m.a)*25*dt;m.y+=Math.sin(m.a)*25*dt;m.f=Math.cos(m.a)>0?-1:1}
   if(inYard(m.x,m.y)){const[hx,hy]=hutPos(),ex=m.x-hx,ey=m.y-hy,e=Math.hypot(ex,ey)||1;
    if(S.inHut||(m.k==='zorro'&&P.includes('cerca'))||(m.k==='ladron'&&P.includes('candado'))){m.x=hx+ex/e*151;m.y=hy+ey/e*151;if(!m.told){m.told=1;say(S.inHut?'Estás a salvo en tu choza':m.k==='zorro'?'La cerca detuvo al lobo de trapo':'El candado protege tus gotas',S.inHut?'Afuera algo da vueltas. No puede entrar':'Se va por donde vino',3);m.flee=1;m.life=3}}
    if(m.k==='sombra'&&P.includes('atrapa')){say('El atrapasueños deshizo la sombra hueca','Solo quedó un hilo de niebla',3);return false}}
@@ -2048,7 +2048,7 @@ function boot(seed){
  requestAnimationFrame(loop);
 }
 window.claude?.hot?.snapshot?.(()=>S);
-window.__hv={get S(){return S},get FZ(){return FZ},get CW(){return CW},get items(){return mapItems},redraw(){drawMap();mPlace(0)}};
+window.__hv={get S(){return S},get FZ(){return FZ},get CW(){return CW},get items(){return mapItems},get mob(){return mob},redraw(){drawMap();mPlace(0)}};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 (function(){$('zIn').onclick=e=>{e.stopPropagation();setZoom(MZ*1.2)};$('zOut').onclick=e=>{e.stopPropagation();setZoom(MZ/1.2)};
  ['pointerdown','pointerup'].forEach(ev=>$('zoomB').addEventListener(ev,e=>e.stopPropagation()));
