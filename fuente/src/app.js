@@ -55,7 +55,7 @@ function welcome(){
    $('aKid').innerHTML=age==0||age==1?'<p style="color:var(--ink)">Como eres menor de edad, pide a tu mamá, papá o tutor que lea esto contigo y marque la casilla.</p>':'';
    $('aOkT').textContent=age==0||age==1?'Soy la madre, el padre o el tutor y acepto que mi hijo o hija pruebe Nubi y comparta su resumen anónimo.':'Acepto probar Nubi y compartir mi resumen anónimo.'};
   pick(box,'.opts button',v=>{age=Number(v);upd()});$('aOk').onchange=upd;upd();
-  $('aGo').onclick=()=>{T.age=age;T.consent=true;T.start=T.start||new Date().toISOString();save();close();setTimeout(installTip,400)};
+  $('aGo').onclick=()=>{T.age=age;T.consent=true;T.start=T.start||new Date().toISOString();save();close()};
  },false);
 }
 
@@ -196,5 +196,5 @@ function dot(){const b=$('aTab');if(b)b.textContent=surveyDue()?'Prueba •':'Pr
 /* ---------- arranque ---------- */
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 markOpen();dot();
-if(!T.consent)welcome();else setTimeout(checkin,800);
+if(!T.consent)welcome();else{setTimeout(checkin,800);if(T.opens>=2&&!T.tipShown&&!T.installed)setTimeout(()=>{if(!sheet.classList.contains('on')&&!document.querySelector('.tut.on,#tut')){T.tipShown=true;save();installTip()}},4000)}
 })();
